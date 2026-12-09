@@ -18,11 +18,13 @@ h1{font-size:20px;margin:0}
 .sub{color:var(--mu);font-size:13px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:10px 12px;padding:12px}
 .g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.g2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.g3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.oc{display:none}
 .gt{font-size:13px;font-weight:700;margin:12px 0 6px;color:var(--ac)}
 label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
 input,textarea,select{width:100%;font-size:16px;padding:9px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-family:inherit}
 textarea{resize:vertical}
-#q{font-size:17px;min-height:84px}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
 #avisos{color:var(--wr);font-size:13px;min-height:18px;margin-top:6px}
 button{font-size:15px;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
@@ -43,7 +45,6 @@ summary{cursor:pointer;color:var(--mu);font-size:14px}
 pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-radius:8px;border:1px solid var(--bd)}
 #toast{position:fixed;left:12px;right:12px;bottom:14px;padding:12px;border-radius:10px;background:var(--tx);color:var(--bg);text-align:center;display:none;z-index:20}
 #toast.e{background:var(--er);color:#fff}
-#loteMsg{font-size:13px;color:var(--wr);white-space:pre-wrap;margin-top:6px}
 .th{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .th div{position:relative;width:132px}
 .th img{width:100%;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);display:block}
@@ -62,7 +63,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-
 <div class="w">
 <header>
   <h1>Quicklog DDH</h1>
-  <div class="sub">Escribe el log como siempre → se separa en litología, alteración, mineralización y zona · con fotos · sin internet</div>
+  <div class="sub">Llena los campos del intervalo · el texto del quicklog y el resumen se generan solos · con fotos · sin internet</div>
   <div class="sub" style="margin-top:2px">Librería de simbología ANY_ESTE_2026 · los códigos se corrigen solos (mayúsculas / minúsculas)</div>
   <div class="sub" id="estado" style="margin-top:4px"></div>
   <button id="inst" style="display:none;margin-top:8px">⬇ Instalar como app</button>
@@ -75,30 +76,9 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-
     <div><label>Fecha</label><input id="fecha"></div>
   </div>
 
-  <div class="gt">Línea de quicklog (Enter = agregar)</div>
-  <textarea id="q" enterkeyhint="done" placeholder="110.1-112.15m: DIO, txt porf-oblt, gris blanquecino, alt1 SER(ser) en MTX, int S; zona sulf; min de py diss(3%), cpy diss(0.3%), vn de py+-cpy-cl(1%)." autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
-  <div id="avisos"></div>
-
-  <details>
-    <summary>Formato que entiende la línea</summary>
-    <pre>INICIO-FIN m: LITO, txt TEXTURA, COLOR, alt1 ALTER(mineral) en XX, int S, alt2 ALTER(mineral), int W, zona sulf; min de py diss(3%), cpy vn(0.3%); obs lo que quieras
-
-• Litología = primer dato · Color = primer dato libre después de txt
-• "int" se asigna a la última alt (o int1 / int2)
-• zona ox | mix | sulf  (o zn) → se guarda Ox, Mx o S. Si no la escribes, se mantiene la del intervalo anterior
-• Minerales: "py diss(3%)" o "vn de py+-cpy-cl(1%)"
-• Óxidos → tabla primaria · sulfuros → secundaria
-• Máximo 2 minerales por grupo: el resto va a Observations
-• "en MTX" = estilo de la alteración (Style_1 / Style_2)
-• Trazas: (tr) se guarda como 0
-• Escribe como quieras: ser → SER, andsv → ANDsv, PY → py (se corrige a tu librería)
-• Usa punto decimal; la coma separa datos
-• Todo lo que escribas después de "obs" va a Observations</pre>
-  </details>
-
   <div id="grupos"></div>
 
-  <div class="gt">Observations</div>
+  <div class="gt">Observations <span class="sub">(texto libre: va al final de la línea del quicklog)</span></div>
   <textarea id="f_Observations" rows="2"></textarea>
 
   <div class="gt">Fotos del intervalo <span class="sub" id="nfn"></span></div>
@@ -110,14 +90,16 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-
   <input type="file" id="cam" accept="image/*" capture="environment" hidden>
   <input type="file" id="gal" accept="image/*" multiple hidden>
 
+  <div id="avisos"></div>
+  <div class="gt">Así saldrá en el texto del quicklog</div>
+  <pre id="vprev" style="min-height:44px"></pre>
   <button class="p" id="add">Agregar intervalo</button>
   <button id="canc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
 
-  <details id="det">
-    <summary>Lote: pegar varias líneas (una por intervalo, sin fotos)</summary>
-    <textarea id="lote" rows="5" style="margin-top:8px" spellcheck="false"></textarea>
-    <button id="blote" style="margin-top:8px;width:100%">Procesar lote</button>
-    <div id="loteMsg"></div>
+  <details>
+    <summary>Ajustes: calidad de las fotos</summary>
+    <select id="calf" style="margin-top:8px"><option value="n">Normal (rápida, la de ahora)</option><option value="a">Alta (más nítida, más lenta)</option></select>
+    <div class="sub" style="margin-top:4px">Solo afecta a las fotos nuevas. Si notas que la app se pone lenta, vuelve a Normal.</div>
   </details>
 
   <details>
@@ -135,9 +117,24 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-
 </div>
 
 <div class="card">
+  <div class="gt" style="margin-top:0">Texto para tu reporte</div>
+  <button class="p" id="btxt" style="margin-top:0">Generar texto del quicklog</button>
+  <textarea id="txtq" rows="8" placeholder="Aquí aparece una línea por intervalo, lista para pegar en tu reporte." style="margin-top:8px" spellcheck="false"></textarea>
+  <div class="bar" style="margin-top:8px"><button id="ctxtq">Copiar</button><button id="dtxtq">Descargar .txt</button></div>
+
+  <div class="gt">Resumen del sondaje (borrador para que lo edites)</div>
+  <div style="display:flex;gap:8px;align-items:flex-end">
+    <div style="flex:1"><label>Tramo mínimo (m) para separar zonas</label><input id="tmin" inputmode="decimal"></div>
+    <button id="bres" style="flex:1">Generar resumen</button>
+  </div>
+  <textarea id="txtr" rows="9" placeholder="El resumen se arma agrupando intervalos de igual litología y alteración. Es una guía: edítalo a tu criterio." style="margin-top:8px" spellcheck="false"></textarea>
+  <div class="bar" style="margin-top:8px"><button id="ctxtr">Copiar</button><button id="dtxtr">Descargar .txt</button></div>
+</div>
+
+<div class="card">
   <div class="gt" style="margin-top:0">Exportar para tu reporte y tu base de datos</div>
   <button class="p" id="zip" style="margin-top:0">Paquete ZIP: CSV + fotos</button>
-  <div class="sub" style="margin:6px 0 10px">Incluye las tablas, el índice de fotos (con metraje y comentario) y la carpeta fotos/ con nombres Hole_From-To_01.jpg</div>
+  <div class="sub" style="margin:6px 0 10px">Incluye las tablas, el índice de fotos (con metraje y comentario) la carpeta fotos/ con nombres Hole_From-To_01.jpg, el texto del quicklog y el borrador del resumen</div>
   <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="rot" checked style="width:auto"> Rotular las fotos del ZIP (hoyo, intervalo, metraje y comentario)</label>
   <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="hdr" style="width:auto"> Incluir encabezados al copiar</label>
   <div id="exp"></div>
@@ -180,13 +177,16 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-
 
 <script>
 const $=id=>document.getElementById(id);
-const FIELDS=["From","To","Lithology","Texture","Color","Zona","Alter1","Miner_1","Inten_1","Alter2","Miner_2","Inten_2","Style_1","Style_2",
-"P_Min1","P_Style1","P_Est1","P_Min2","P_Style2","P_Est2","S_Min1","S_Style1","S_Est1","S_Min2","S_Style2","S_Est2","Observations"];
+const ALTF=[1,2].reduce((a,n)=>a.concat(["Alter"+n,"Miner_"+n,"Style_"+n,"Inten_"+n]),[]);
+const MINF=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].reduce((b,i)=>b.concat([g+"_Min"+i,g+"_Style"+i,g+"_Est"+i]),[])),[]);
+const FIELDS=["From","To","Lithology","Texture","Color","Zona"].concat(ALTF,MINF,["Observations"]);
+const minCampos=g=>[1,2,3,4].reduce((a,i)=>a.concat([[g+"_Min"+i,"Min"+i],[g+"_Style"+i,"Style"+i],[g+"_Est"+i,"Estimat_"+i]]),[]);
 const GRUPOS=[
- ["Intervalo y litología",[["From","From"],["To","To"],["Lithology","Lithology"],["Texture","Texture"],["Color","Color"],["Zona","Zona"]]],
- ["Alteraciones",[["Alter1","Alter1"],["Miner_1","Miner_1"],["Inten_1","Inten_1"],["Alter2","Alter2"],["Miner_2","Miner_2"],["Inten_2","Inten_2"],["Style_1","Style_1"],["Style_2","Style_2"]]],
- ["Mineralización primaria (óxidos)",[["P_Min1","Min1"],["P_Style1","Style1"],["P_Est1","Estimat_1"],["P_Min2","Min2"],["P_Style2","Style2"],["P_Est2","Estimat_2"]]],
- ["Mineralización secundaria (sulfuros)",[["S_Min1","Min1"],["S_Style1","Style1"],["S_Est1","Estimat_1"],["S_Min2","Min2"],["S_Style2","Style2"],["S_Est2","Estimat_2"]]]
+ {t:"Intervalo y litología",cls:"g2",campos:[["From","From"],["To","To"],["Lithology","Lithology"],["Texture","Texture"],["Color","Color"],["Zona","Zona"]]},
+ {t:"Alteración 1",cls:"g2",campos:[["Alter1","Alter1"],["Miner_1","Miner_1"],["Style_1","Style_1"],["Inten_1","Inten_1"]]},
+ {t:"Alteración 2",cls:"g2",campos:[["Alter2","Alter2"],["Miner_2","Miner_2"],["Style_2","Style_2"],["Inten_2","Inten_2"]]},
+ {t:"Mineralización primaria (óxidos)",cls:"g3",g:"P",campos:minCampos("P")},
+ {t:"Mineralización secundaria (sulfuros)",cls:"g3",g:"S",campos:minCampos("S")}
 ];
 const LIB={"LITH": ["UND", "VET", "COB", "ALU", "BOF", "COL", "FVL", "FVLGLA", "MORR", "AND", "ANDsv", "ASH", "BLT", "DAC", "DACsv", "LATsv", "PRIOL", "RIOD", "RIODBX", "RIODsv", "RIODsvBX", "RIOL", "RIOLsv", "TRAsv", "TRQa", "IGN", "LAP", "LAP-l", "LP", "LP-l", "PVF", "TUF", "TUFf", "TUFg", "TUFs", "TUFf-l", "TUFg-l", "TUFL", "TUFx", "TUFxl", "AMZ", "APL", "DIO", "GRD", "GRT", "LAM", "MZT", "MZD", "MZG", "PQF", "QZD", "QZM", "QZMD", "TNL", "ABX", "BX", "BXC", "BXF", "BXFm", "BXFm-rt", "BXH", "BXV", "BXT", "ARE", "CLZ", "CONG", "CVOL", "DOL", "FERR", "GRAW", "LIM", "LA", "LUT", "HOR", "MAR", "PIZ", "QZT", "SK", "SKN"], "TEXT": ["afn", "amg", "band", "cap", "clt", "unc", "cock", "coll", "comb", "cru", "cryst", "cts", "fan", "fc", "fcs", "ff", "fino", "fm", "fms", "frag", "gnb", "gran", "GrnC", "GrnF", "GrnM", "lamn", "mass", "mdt", "mxs", "oblt", "pkt", "porf", "sac", "sphe", "vug", "wkt", "zeb"], "MIN": ["ac", "Ag", "alm", "andl", "ang", "ank", "apy", "at", "Au", "az", "ba", "bn", "br", "cal", "cc", "cc.", "cer", "chc", "COB", "cpy", "cry", "cry-mc", "Cu", "cup", "cv", "en", "ep", "ep-cal", "femo", "gn", "go", "go-jar", "hem", "hem-go", "hem-go-jar", "hem-go-lmn", "hem-jar", "hem-lmn", "jar", "lmn", "lmn-go", "mc", "mcs", "mgt", "Mnox", "mo", "neo", "orp", "po", "prous", "py", "pyph", "pyrar", "qz", "rdn", "rlg", "rod", "S", "smt", "sph", "ten", "th", "tn", "Feox", "esc", "est", "mmt"], "MSTYLE": ["boxw", "diss", "fenoX", "fill", "frag", "frc", "mtx", "ov", "pat", "perv", "shvn", "stkw", "vn", "vet", "vs", "drag", "oq", "patn"], "ALT": ["AA", "AI", "ACT", "ALB", "ARG", "BT", "C", "CBT", "CLO", "CLS", "COB", "CP", "CS", "DEC", "decarb", "END", "EPI", "EXO", "HEM", "MBL", "PH", "PH-ARG", "PO", "PRO", "QD", "QDc", "QK", "QZ", "RF", "SA", "SA1", "SA2", "SAC", "SACP", "SAF", "SAG", "SC", "SC1", "SC2", "SCC", "SCP", "SCRE", "SER", "SG", "SGC", "SGD", "SGM", "SG1", "SG2", "SG3", "SG4", "SIL", "SM", "SO", "SOC", "SP", "SR", "SV", "TUR"], "ASTYLE": ["FC", "FRC", "LT", "MN", "MTX", "OV", "PAT", "PCH", "PH", "PV", "SEL", "STC", "VN", "VS", "OQ"], "AMIN": ["act", "adu", "alu", "alu-clay", "alu-dick", "alu-kln", "alu0", "al-kln-pyp", "alu-pyph", "al-pyp-kln", "andr", "anh", "bt", "bt2", "cal", "cc", "chd", "cl", "cl-cal", "clay", "dick", "diop", "dol", "dsp", "eccq", "ep", "fkbq", "gnt", "gross", "gyp", "hbl", "hem", "hmm", "ill", "ill-alu", "ill-smec", "kln", "kln-ill", "kln-pyph", "mgt", "musc", "olg", "oliv", "px", "py", "pyph", "pyph-kln", "pyr", "pyro", "qz", "qz-alu", "qz-alu-cly", "qz-cal-cly", "qz-clay", "qz-tor", "san", "sd", "ser", "ser-cal", "ser-cl", "ser-cl-cal", "sil", "smec", "spc", "tor", "tre", "tug", "wo"], "INT": ["VW", "W", "M", "S", "VS"], "ZONE": ["COB", "Mx", "Ox", "S", "RF"]};
 const OX_DEF="az,at,br,cry,cry-mc,cup,go,go-jar,hem,hem-go,hem-go-jar,hem-go-lmn,hem-jar,hem-lmn,jar,lmn,lmn-go,mc,mgt,mnox,feox,tn,neo,cer,ang,chc,smt,esc";
@@ -207,144 +207,86 @@ function hoy(){const d=new Date();return String(d.getDate()).padStart(2,"0")+"/"
 /* ---------- formulario ---------- */
 (function(){
   const c=$("grupos");
-  GRUPOS.forEach(([titulo,campos])=>{
-    const t=document.createElement("div");t.className="gt";t.textContent=titulo;c.appendChild(t);
-    const g=document.createElement("div");g.className="g";
-    campos.forEach(([k,lab])=>{
+  GRUPOS.forEach(gr=>{
+    const t=document.createElement("div");t.className="gt";t.textContent=gr.t;c.appendChild(t);
+    const g=document.createElement("div");g.className=gr.cls;c.appendChild(g);
+    gr.campos.forEach(([k,lab],ix)=>{
       const d=document.createElement("div");
+      if(gr.g){const slot=Math.floor(ix/3)+1;if(slot>2){d.className="oc";d.dataset.slot=slot;d.dataset.g=gr.g;}}
       const l=document.createElement("label");l.textContent=lab;
       let i;
       if(k==="Zona"){
         i=document.createElement("select");
-        ZONAS.forEach(([v,t])=>{const op=document.createElement("option");op.value=v;op.textContent=t;i.appendChild(op);});
+        ZONAS.forEach(([v,tx])=>{const op=document.createElement("option");op.value=v;op.textContent=tx;i.appendChild(op);});
       }else{
         i=document.createElement("input");
-        if(k==="From"||k==="To")i.setAttribute("inputmode","decimal");
+        if(k==="From"||k==="To"||/_Est\d$/.test(k))i.setAttribute("inputmode","decimal");
         i.setAttribute("autocapitalize",MAYUS.has(k)?"characters":"none");
         i.setAttribute("autocomplete","off");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
+        i.setAttribute("enterkeyhint","next");
       }
       i.id="f_"+k;
       d.appendChild(l);d.appendChild(i);g.appendChild(d);
     });
-    c.appendChild(g);
+    if(gr.g){
+      const b=document.createElement("button");b.type="button";b.textContent="+ mineral";b.style.marginTop="8px";
+      b.onclick=()=>masMineral(gr.g);c.appendChild(b);
+    }
   });
 })();
-
-/* ---------- parser ---------- */
-function splitTop(s,seps){
-  const out=[];let d=0,cur="";
-  for(const ch of s){
-    if(ch==="(")d++;else if(ch===")")d=Math.max(0,d-1);
-    if(d===0&&seps.includes(ch)){out.push(cur);cur="";}else cur+=ch;
-  }
-  out.push(cur);return out.map(x=>x.trim()).filter(Boolean);
+function revelarMinerales(reiniciar){
+  ["P","S"].forEach(g=>{
+    let max=2;
+    for(let i=3;i<=4;i++)if(["Min","Style","Est"].some(x=>$("f_"+g+"_"+x+i).value.trim()))max=i;
+    document.querySelectorAll('.oc[data-g="'+g+'"]').forEach(d=>{
+      const mostrar=+d.dataset.slot<=max;
+      if(mostrar)d.style.display="block";
+      else if(reiniciar)d.style.display="none";   // solo se ocultan al limpiar o cambiar de intervalo
+    });
+  });
 }
+function masMineral(g){
+  for(let i=3;i<=4;i++){
+    const ds=[...document.querySelectorAll('.oc[data-g="'+g+'"][data-slot="'+i+'"]')];
+    if(ds.length&&ds[0].style.display!=="block"){ds.forEach(d=>d.style.display="block");$("f_"+g+"_Min"+i).focus();return;}
+  }
+  toast("Máximo 4 minerales por grupo");
+}
+
+/* ---------- clasificación óxido / sulfuro ---------- */
 function getOx(){return new Set(lsGet("ql_ox2",OX_DEF).split(",").map(s=>s.trim().toLowerCase()).filter(Boolean));}
 function tipo(min){
   const c=min.split(/[+\-\/]+/)[0].trim().toLowerCase();
   if(getOx().has(c)||/ox/.test(c))return "P";
   return SULF.has(c)?"S":"S?";
 }
-function normZona(s){s=s.trim().toLowerCase();if(/^[oó]x/.test(s))return "Ox";if(/^(mix|mx)/.test(s))return "Mx";if(/^sul|^s$/.test(s))return "S";if(/^rf|^roca/.test(s))return "RF";if(/^cob/.test(s))return "COB";return "";}
 function migZona(z){return({"Óxidos":"Ox","Mixtos":"Mx","Sulfuros":"S"})[z]||z||"";}
-function parseMin(e){
-  let est="",m=e.match(/\(([^)]*)\)\s*$/);
-  if(m){est=m[1];e=e.slice(0,m.index).trim();}
-  else{m=e.match(/(\d+(?:[.,]\d+)?)\s*%\s*$/);if(m){est=m[1];e=e.slice(0,m.index).trim();}}
-  est=est.replace(/%/g,"").replace(",",".").trim();
-  if(/^(tr|traza|trazas)$/i.test(est))est="0";
-  let min="",style="";
-  const d=e.match(/^(.+?)\s+de\s+(.+)$/i);
-  if(d){style=d[1].trim();min=d[2].trim();}
-  else{const p=e.split(" ");min=p[0];style=p.slice(1).join(" ");}
-  return {min,style,est};
-}
-function parse(line){
-  const r={From:null,To:null,Lithology:"",Texture:"",Color:"",Zona:"",Alter1:"",Miner_1:"",Inten_1:"",Alter2:"",Miner_2:"",Inten_2:"",Style_1:"",Style_2:"",P:[],S:[],Observations:"",avisos:[]};
-  const obs=[];
-  let s=line.replace(/\s+/g," ").trim();
-  const mi=s.match(/^(\d+(?:[.,]\d+)?)\s*(?:-|–|—|a)\s*(\d+(?:[.,]\d+)?)\s*(?:m\b)?\s*[:\-]?\s*/i);
-  if(mi){r.From=num(mi[1]);r.To=num(mi[2]);s=s.slice(mi[0].length);}
-  let obsText="";
-  let m=s.match(/(?:^|[;,.]\s*|\s)obs(?:erv\w*)?\b[:.]?\s*/i);
-  if(m){obsText=s.slice(m.index+m[0].length).trim();s=s.slice(0,m.index);}
-  let minText="";
-  m=s.match(/(?:^|[;,.]\s*|\s)min(?:eral\w*)?\.?\s+(?:de\s+)?/i);
-  if(m){minText=s.slice(m.index+m[0].length).replace(/[.;\s]+$/,"");s=s.slice(0,m.index);}
-  s=s.replace(/[.;,\s]+$/,"");
-
-  let lit=false;
-  splitTop(s,",;").forEach(t=>{
-    let x;
-    if((x=t.match(/^(?:zona|zn)\.?\s+(.+)$/i))){
-      r.Zona=normZona(x[1]);
-      if(!r.Zona)r.avisos.push('Zona "'+x[1]+'" no reconocida (usa ox, mix o sulf)');
-    }else if((x=t.match(/^alt\.?\s*([12])?\s+(.+)$/i))){
-      const n=x[1]?+x[1]:(r.Alter1?2:1);let rem=x[2];
-      const it=rem.match(/\bint\.?\s+([A-Za-z0-9]+)/i);
-      if(it){r["Inten_"+n]=it[1].toUpperCase();rem=rem.replace(it[0],"").trim();}
-      const a=rem.match(/^([^\s(]+)\s*(?:\(([^)]*)\))?\s*(.*)$/);
-      if(a){
-        r["Alter"+n]=a[1];r["Miner_"+n]=(a[2]||"").trim();
-        let rest=a[3]||"";
-        const es=rest.match(/^(?:en|est\.?)\s+(\S+)\s*(.*)$/i);
-        if(es){r["Style_"+n]=es[1];rest=es[2];}
-        if(rest)obs.push("Alt"+n+" "+rest);
-      }
-      r._last=n;
-    }else if((x=t.match(/^int\.?\s*([12])?\s+(.+)$/i))){
-      const n=x[1]?+x[1]:(r._last||1);r["Inten_"+n]=x[2].trim().toUpperCase();
-    }else if((x=t.match(/^(?:txt|text\w*)\.?\s+(.+)$/i))){
-      r.Texture=x[1].trim();
-    }else if(!lit){
-      r.Lithology=t;lit=true;
-    }else if(!r.Color){
-      r.Color=t;
-    }else{
-      obs.push(t);
-    }
-  });
-
-  if(minText){
-    splitTop(minText,",;").forEach(raw=>{
-      const e=parseMin(raw);if(!e.min)return;
-      const t=tipo(e.min);
-      if(t==="S?")r.avisos.push('"'+e.min+'" no es óxido ni sulfuro conocido → lo puse en sulfuros (secundaria); muévelo si no corresponde');
-      const key=t==="P"?"P":"S";
-      if(r[key].length>=2){
-        obs.push("Extra "+(key==="P"?"óxidos":"sulfuros")+": "+raw);
-        r.avisos.push('"'+raw+'" no cabe en Min1/Min2 → pasó a Observations');
-      }else r[key].push(e);
-    });
-  }
-  r.Observations=obs.concat(obsText?[obsText]:[]).join(" | ");
-  return r;
-}
-function flat(p){
-  const v={From:p.From==null?"":String(p.From),To:p.To==null?"":String(p.To)};
-  ["Lithology","Texture","Color","Zona","Alter1","Miner_1","Inten_1","Alter2","Miner_2","Inten_2","Style_1","Style_2","Observations"].forEach(k=>v[k]=p[k]);
-  ["P","S"].forEach(g=>[0,1].forEach(i=>{const e=p[g][i]||{};v[g+"_Min"+(i+1)]=e.min||"";v[g+"_Style"+(i+1)]=e.style||"";v[g+"_Est"+(i+1)]=e.est||"";}));
-  return v;
-}
 
 /* ---------- librería: normalizar códigos ---------- */
 const CAMPOS_LIB=[["Lithology","LITH","U"],["Texture","TEXT","L"],["Zona","ZONE",""],
- ["Alter1","ALT","U"],["Miner_1","AMIN","L"],["Inten_1","INT","U"],["Alter2","ALT","U"],["Miner_2","AMIN","L"],["Inten_2","INT","U"],["Style_1","ASTYLE","U"],["Style_2","ASTYLE","U"],
- ["P_Min1","MIN","L"],["P_Style1","MSTYLE","L"],["P_Min2","MIN","L"],["P_Style2","MSTYLE","L"],
- ["S_Min1","MIN","L"],["S_Style1","MSTYLE","L"],["S_Min2","MIN","L"],["S_Style2","MSTYLE","L"]];
-let extra={},IDX={},avisoParse=[];
+ ["Alter1","ALT","U"],["Miner_1","AMIN","L"],["Style_1","ASTYLE","U"],["Inten_1","INT","U"],
+ ["Alter2","ALT","U"],["Miner_2","AMIN","L"],["Style_2","ASTYLE","U"],["Inten_2","INT","U"]];
+["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{CAMPOS_LIB.push([g+"_Min"+i,"MIN","L"],[g+"_Style"+i,"MSTYLE","L"]);}));
+const EST=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].map(i=>g+"_Est"+i)),[]);
+let extra={},IDX={};
 try{extra=JSON.parse(lsGet("ql_extra","{}"));}catch(e){extra={};}
 function idx(g){
   if(!IDX[g]){const m=new Map();LIB[g].concat(extra[g]||[]).forEach(c=>{const k=c.toLowerCase();if(!m.has(k))m.set(k,c);});IDX[g]=m;}
   return IDX[g];
 }
 function canon(g,v,fb){
-  v=String(v==null?"":v).trim();if(!v)return{v:"",ok:true};
+  v=String(v==null?"":v).trim();if(!v)return{v:"",ok:true,bad:[]};
   if(g==="TEXT")v=v.replace(/\s+/g,"-");
   const m=idx(g),k=v.toLowerCase();
-  if(m.has(k))return{v:m.get(k),ok:true};
-  if(v.indexOf("-")>0){const ps=v.split("-");if(ps.every(x=>m.has(x.toLowerCase())))return{v:ps.map(x=>m.get(x.toLowerCase())).join("-"),ok:true};}
-  return{v:fb==="U"?v.toUpperCase():fb==="L"?v.toLowerCase():v,ok:false};
+  if(m.has(k))return{v:m.get(k),ok:true,bad:[]};
+  const cs=x=>fb==="U"?x.toUpperCase():fb==="L"?x.toLowerCase():x;
+  const parts=v.split(/(\+-|\+|\/|-)/);
+  if(parts.length>1){
+    const bad=parts.filter((x,i)=>i%2===0&&!(x&&m.has(x.toLowerCase())));
+    const dev=parts.map((x,i)=>i%2===0?(m.has(x.toLowerCase())?m.get(x.toLowerCase()):cs(x)):x).join("");
+    return{v:dev,ok:!bad.length,bad};
+  }
+  return{v:cs(v),ok:false,bad:[v]};
 }
 function osa(a,b){
   const m=a.length,n=b.length,d=[];
@@ -366,14 +308,13 @@ function cercanos(g,v){
   });
   return out.sort((x,y)=>x[0]-y[0]).slice(0,3).map(x=>x[1]);
 }
-const EST=["P_Est1","P_Est2","S_Est1","S_Est2"];
 function etq(k){return k.replace(/^P_/,"Prim. ").replace(/^S_/,"Sec. ").replace("Lithology","Litología").replace("Texture","Textura");}
 function normalizarVals(v){
   const vals=Object.assign({},v),avisos=[];let nunk=0;
   CAMPOS_LIB.forEach(([k,g,fb])=>{
     const x=vals[k];if(!x)return;
     const c=canon(g,x,fb);vals[k]=c.v;
-    if(!c.ok){nunk++;const sg=cercanos(g,x);avisos.push(etq(k)+' "'+c.v+'" no está en la librería'+(sg.length?" (¿"+sg.join(", ")+"?)":""));}
+    if(!c.ok){nunk++;const b=c.bad[0],sg=cercanos(g,b);avisos.push(etq(k)+' "'+c.bad.join('", "')+'" no está en la librería'+(sg.length?" (¿"+sg.join(", ")+"?)":""));}
   });
   if(vals.Color)vals.Color=String(vals.Color).toLowerCase();
   EST.forEach(k=>{
@@ -384,31 +325,33 @@ function normalizarVals(v){
   });
   return{vals,avisos,nunk};
 }
-function limpiarAvisos(){avisoParse=[];$("avisos").textContent="";}
+function limpiarAvisos(){$("avisos").textContent="";}
 function revisarForm(){
-  const r=normalizarVals(leer());
-  $("avisos").textContent=avisoParse.concat(r.avisos).join(" · ");
+  const v=leer(),r=normalizarVals(v),av=r.avisos.slice();
+  [1,2,3,4].forEach(i=>{
+    const p=v["P_Min"+i],q2=v["S_Min"+i];
+    if(p&&tipo(p)==="S")av.push('Prim. Min'+i+' "'+p+'" es sulfuro: ¿va en secundaria?');
+    if(q2&&tipo(q2)==="P")av.push('Sec. Min'+i+' "'+q2+'" es óxido: ¿va en primaria?');
+  });
+  $("avisos").textContent=av.join(" · ");
+  vistaPrevia();
+}
+function vistaPrevia(){
+  const v=normalizarVals(leer()).vals,d=num(v.From),h=num(v.To);
+  $("vprev").textContent=(!isNaN(d)&&!isNaN(h)&&h>d)?lineaQuicklog(v):"";
 }
 
-/* ---------- formulario: llenar / leer ---------- */
-function fill(p){
-  const v=normalizarVals(flat(p)).vals;
-  FIELDS.forEach(k=>{
-    if((k==="From"||k==="To")&&p[k]==null)return;
-    if(k==="Zona"&&!v.Zona)return;
-    $("f_"+k).value=v[k];
-  });
-}
+/* ---------- formulario: leer / borrador ---------- */
 function leer(){const o={};FIELDS.forEach(k=>o[k]=$("f_"+k).value.trim());return o;}
 function hayBorrador(){
-  if(pend.length||$("q").value.trim()||editId)return true;
+  if(pend.length||editId)return true;
   return FIELDS.some(k=>k!=="From"&&k!=="Zona"&&$("f_"+k).value.trim());
 }
 function guardarBorrador(){
   clearTimeout(draftT);
   try{
     if(!hayBorrador()){localStorage.removeItem("ql_borrador");return;}
-    localStorage.setItem("ql_borrador",JSON.stringify({q:$("q").value,f:leer(),e:editId}));
+    localStorage.setItem("ql_borrador",JSON.stringify({f:leer(),e:editId}));
   }catch(e){}
 }
 function progBorrador(){clearTimeout(draftT);draftT=setTimeout(guardarBorrador,400);}
@@ -417,27 +360,24 @@ function restaurarBorrador(){
     const d=JSON.parse(lsGet("ql_borrador","null"));if(!d)return;
     if(d.e&&filas.some(f=>f.id===d.e)){editId=d.e;setEdit(true);}
     if(d.f)FIELDS.forEach(k=>{if(d.f[k]!=null&&d.f[k]!=="")$("f_"+k).value=(k==="Zona"?migZona(d.f[k]):d.f[k]);});
-    if(d.q)$("q").value=d.q;
+    revelarMinerales();vistaPrevia();
     if(hayBorrador())toast("Borrador recuperado");
   }catch(e){}
 }
+function maxTo(hole){const a=filas.filter(f=>f.Hole_Id===hole).map(f=>+f.To);return a.length?Math.max(...a):null;}
 function ajustarFrom(){
   if(hayBorrador())return;
   const t=maxTo($("hole").value.trim());
   $("f_From").value=t===null?"":t.toFixed(2);
+  vistaPrevia();
 }
-function maxTo(hole){const a=filas.filter(f=>f.Hole_Id===hole).map(f=>+f.To);return a.length?Math.max(...a):null;}
 function limpiar(){
   const z=$("f_Zona").value;
   FIELDS.forEach(k=>$("f_"+k).value="");
   $("f_Zona").value=z;
   const t=maxTo($("hole").value.trim());
   if(t!==null)$("f_From").value=t.toFixed(2);
-}
-function onQ(){
-  const line=$("q").value;
-  if(!line.trim()){limpiarAvisos();return;}
-  const p=parse(line);avisoParse=p.avisos;fill(p);revisarForm();
+  revelarMinerales(true);vistaPrevia();
 }
 function setEdit(on){
   $("add").textContent=on?"Guardar cambios":"Agregar intervalo";
@@ -483,7 +423,7 @@ async function agregar(){
     const edit=!!editId;editId=null;setEdit(false);
     render();
     toast(r.rec.Hole_Id+" "+r.rec.From+"–"+r.rec.To+" m "+(edit?"actualizado":"agregado")+(nfoto?" · "+nfoto+" foto(s)":"")+(r.nunk?" · ⚠ "+r.nunk+" código(s) fuera de la librería":""));
-    $("q").value="";limpiarAvisos();limpiar();guardarBorrador();$("q").focus();
+    limpiarAvisos();limpiar();guardarBorrador();$("f_To").focus();
   }finally{adding=false;}
 }
 async function descartarFotosPend(){
@@ -495,37 +435,18 @@ async function descartarFotosPend(){
 async function cancelarEdicion(){
   if(pend.length&&!confirm("Hay "+pend.length+" foto(s) sin guardar. ¿Descartarlas?"))return;
   await descartarFotosPend();
-  editId=null;setEdit(false);$("q").value="";limpiarAvisos();limpiar();guardarBorrador();
-}
-
-/* ---------- lote ---------- */
-function procesarLote(){
-  const lines=$("lote").value.split("\n").map(s=>s.trim()).filter(Boolean);
-  if(!lines.length){toast("Pega líneas primero",true);return;}
-  let ok=0,zona=$("f_Zona").value;const prob=[],fallidas=[];
-  lines.forEach((ln,i)=>{
-    const p=parse(ln);
-    if(p.Zona)zona=p.Zona;
-    const v={};FIELDS.forEach(k=>v[k]="");Object.assign(v,flat(p));v.Zona=zona;
-    const r=addRec(v,false,null);
-    if(r.ok){ok++;if(r.warn)prob.push("Línea "+(i+1)+": "+r.warn);}
-    else{prob.push("Línea "+(i+1)+": "+r.msg);fallidas.push(ln);}
-    p.avisos.forEach(a=>prob.push("Línea "+(i+1)+": "+a));
-  });
-  $("lote").value=fallidas.join("\n");
-  $("loteMsg").textContent=prob.join("\n");
-  $("f_Zona").value=zona;
-  render();ajustarFrom();
-  toast(ok+" de "+lines.length+" intervalos agregados",ok===0);
+  editId=null;setEdit(false);limpiarAvisos();limpiar();guardarBorrador();
 }
 
 /* ---------- tabla ---------- */
-const pct=e=>/^[\d.]+$/.test(e)?e+"%":e;
+const pct=e=>(e!==""&&+e===0)?"tr":(/^[\d.]+$/.test(e)?e+"%":e);
 function minStr(r,g){
-  return [1,2].map(i=>{const m=r[g+"_Min"+i];if(!m)return "";return [m,r[g+"_Style"+i],r[g+"_Est"+i]?pct(r[g+"_Est"+i]):""].filter(Boolean).join(" ");}).filter(Boolean).join("; ");
+  const o=[];
+  for(let i=1;i<=4;i++){const m=r[g+"_Min"+i];if(!m)continue;o.push([m,r[g+"_Style"+i],r[g+"_Est"+i]!==""?pct(r[g+"_Est"+i]):""].filter(Boolean).join(" "));}
+  return o.join("; ");
 }
 function altStr(r){
-  return [1,2].map(i=>{const a=r["Alter"+i];if(!a)return "";return a+(r["Miner_"+i]?"("+r["Miner_"+i]+")":"")+(r["Style_"+i]?" en "+r["Style_"+i]:"")+(r["Inten_"+i]?" "+r["Inten_"+i]:"");}).filter(Boolean).join(" / ");
+  return [1,2].map(i=>{const a=r["Alter"+i];if(!a)return "";return a+(r["Miner_"+i]?"("+r["Miner_"+i]+")":"")+(r["Style_"+i]?" "+r["Style_"+i]:"")+(r["Inten_"+i]?" "+r["Inten_"+i]:"");}).filter(Boolean).join(" / ");
 }
 function render(){
   const tb=$("tb");tb.innerHTML="";
@@ -551,7 +472,7 @@ function editar(id){
   editId=id;
   FIELDS.forEach(k=>$("f_"+k).value=f[k]||"");
   $("hole").value=f.Hole_Id;
-  $("q").value="";limpiarAvisos();
+  limpiarAvisos();revelarMinerales(true);vistaPrevia();
   setEdit(true);
   toast("Editando: corrige y toca Guardar cambios");
   $("f_From").scrollIntoView({behavior:"smooth",block:"center"});
@@ -585,7 +506,9 @@ const todasFotos=()=>rq(st("readonly").getAll());
 const limpiarFotos=()=>rq(st("readwrite").clear());
 async function borrarFotosDe(rid){if(!db)return;try{const a=await fotosDe(rid);for(const f of a)await delFoto(f.id);}catch(e){}}
 
-async function comprimir(file,max=1800,q=0.8){
+function calidadFoto(){return lsGet("ql_calf","n")==="a"?{max:2400,q:0.86}:{max:1800,q:0.8};}
+async function comprimir(file){
+  const {max,q}=calidadFoto();
   let bmp;
   try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"});}
   catch(e){bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});}
@@ -603,6 +526,7 @@ async function procesarArchivos(files){
   let n=0;
   for(const f of lista){
     try{
+      toast("Procesando foto "+(n+1)+" de "+lista.length+"…");
       const b=await comprimir(f);
       if(destino){
         await putFoto({id:uid(),rid:destino,blob:b,t:Date.now(),m:"",c:""});
@@ -668,19 +592,20 @@ function cerrarVisor(){
 }
 
 /* ---------- exportar ---------- */
-const hasP=r=>r.P_Min1||r.P_Min2,hasS=r=>r.S_Min1||r.S_Min2,hasA=r=>r.Alter1||r.Alter2;
-const MC=["Min1","Style1","Estimat_1","Min2","Style2","Estimat_2"];
+const hasP=r=>[1,2,3,4].some(i=>r["P_Min"+i]),hasS=r=>[1,2,3,4].some(i=>r["S_Min"+i]),hasA=r=>r.Alter1||r.Alter2;
+const MC=[1,2,3,4].reduce((a,i)=>a.concat(["Min"+i,"Style"+i,"Estimat_"+i]),[]);
+const minRow=(r,g)=>[1,2,3,4].reduce((a,i)=>a.concat([r[g+"_Min"+i],r[g+"_Style"+i],r[g+"_Est"+i]]),[]);
 const TABLAS=[
  {id:"Litologia",nom:"Litología",cols:["Hole_Id","From","To","Lithology","Texture","Color","Observations"],
   f:()=>true,row:r=>[r.Hole_Id,r.From,r.To,r.Lithology,r.Texture,r.Color,r.Observations]},
  {id:"Zona",nom:"Zona (Ox / Mx / S)",cols:["Hole_Id","From","To","Zona"],
   f:r=>r.Zona,row:r=>[r.Hole_Id,r.From,r.To,r.Zona]},
- {id:"Alteracion",nom:"Alteración",cols:["Hole_Id","From","To","Alter1","Miner_1","Inten_1","Alter2","Miner_2","Inten_2","Style_1","Style_2"],
-  f:hasA,row:r=>[r.Hole_Id,r.From,r.To,r.Alter1,r.Miner_1,r.Inten_1,r.Alter2,r.Miner_2,r.Inten_2,r.Style_1,r.Style_2]},
+ {id:"Alteracion",nom:"Alteración",cols:["Hole_Id","From","To","Alter1","Miner_1","Style_1","Inten_1","Alter2","Miner_2","Style_2","Inten_2"],
+  f:hasA,row:r=>[r.Hole_Id,r.From,r.To,r.Alter1,r.Miner_1,r.Style_1,r.Inten_1,r.Alter2,r.Miner_2,r.Style_2,r.Inten_2]},
  {id:"Mineralizacion_Primaria",nom:"Mineralización primaria (óxidos)",cols:["Hole_Id","From","To"].concat(MC),
-  f:hasP,row:r=>[r.Hole_Id,r.From,r.To,r.P_Min1,r.P_Style1,r.P_Est1,r.P_Min2,r.P_Style2,r.P_Est2]},
+  f:hasP,row:r=>[r.Hole_Id,r.From,r.To].concat(minRow(r,"P"))},
  {id:"Mineralizacion_Secundaria",nom:"Mineralización secundaria (sulfuros)",cols:["Hole_Id","From","To"].concat(MC),
-  f:hasS,row:r=>[r.Hole_Id,r.From,r.To,r.S_Min1,r.S_Style1,r.S_Est1,r.S_Min2,r.S_Style2,r.S_Est2]},
+  f:hasS,row:r=>[r.Hole_Id,r.From,r.To].concat(minRow(r,"S"))},
  {id:"Quicklog_completo",nom:"Quicklog completo (respaldo)",cols:["Hole_Id","Geologo","Fecha"].concat(FIELDS),
   f:()=>true,row:r=>["Hole_Id","Geologo","Fecha"].concat(FIELDS).map(k=>r[k])}
 ];
@@ -719,6 +644,134 @@ function exportarTodo(){
   if(!filas.length){toast("No hay datos",true);return;}
   TABLAS.forEach((t,i)=>setTimeout(()=>bajar(t),i*450));
   toast("Descargando "+TABLAS.length+" CSV (permite descargas múltiples si Chrome lo pide)");
+}
+
+/* ---------- texto del quicklog y resumen ---------- */
+const fnum=x=>{const n=+x;return isNaN(n)?String(x):String(Math.round(n*100)/100);};
+const estTxt=e=>(e===""||e==null)?"":(+e===0?"(tr)":"("+e+"%)");
+function minItems(r){
+  const o=[];
+  ["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{const m=r[g+"_Min"+i];if(!m)return;const st=r[g+"_Style"+i];o.push(m+(st?" "+st:"")+estTxt(r[g+"_Est"+i]));}));
+  return o;
+}
+function lineaQuicklog(r){
+  const cab=[r.Lithology,r.Texture,r.Color].filter(Boolean).join(", ");
+  const alts=[1,2].map(n=>{const a=r["Alter"+n];if(!a)return "";return "alt"+n+" "+a+(r["Miner_"+n]?"("+r["Miner_"+n]+")":"")+(r["Style_"+n]?" "+r["Style_"+n]:"")+(r["Inten_"+n]?", int "+r["Inten_"+n]:"");}).filter(Boolean);
+  const mins=minItems(r);
+  const obs=String(r.Observations||"").replace(/\s*\n+\s*/g," ").trim().replace(/[;.\s]+$/,"");
+  const cola=[obs,r.Zona?"zona: "+r.Zona:""].filter(Boolean).join("; ");
+  let s=[fnum(r.From)+"-"+fnum(r.To)+"m:"+(cab?" "+cab:"")].concat(alts).join("; ");
+  if(mins.length)s+="; min de "+mins.join(", ")+".";
+  if(cola)s+=(mins.length?" ":"; ")+cola+";";
+  else if(!/[.;]$/.test(s))s+=";";
+  return s;
+}
+function textoQuicklog(){
+  const por={};ordenadas().forEach(r=>(por[r.Hole_Id]=por[r.Hole_Id]||[]).push(r));
+  return Object.keys(por).map(h=>h+"\n"+por[h].map(lineaQuicklog).join("\n")).join("\n\n");
+}
+const ORD_INT=["VW","W","M","S","VS"];
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function unir(a){return a.length<=1?(a[0]||""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
+function mts(its){return its.reduce((a,r)=>a+(+r.To-+r.From),0);}
+function descAlt(items){
+  const mapa=new Map();
+  items.forEach(r=>[1,2].forEach(n=>{
+    const a=r["Alter"+n];if(!a)return;
+    const o=mapa.get(a)||{n:0,min:[],sty:[],int:[]};o.n++;
+    (r["Miner_"+n]||"").split(/\+-|\+/).map(x=>x.trim()).filter(Boolean).forEach(x=>o.min.push(x));
+    (r["Style_"+n]||"").split("/").map(x=>x.trim()).filter(Boolean).forEach(x=>o.sty.push(x));
+    if(r["Inten_"+n])o.int.push(r["Inten_"+n]);
+    mapa.set(a,o);
+  }));
+  return [...mapa.entries()].sort((x,y)=>y[1].n-x[1].n).map(([a,o])=>{
+    const mn=uniq(o.min),sy=uniq(o.sty),it=uniq(o.int).sort((x,y)=>ORD_INT.indexOf(x)-ORD_INT.indexOf(y));
+    return a+(mn.length?"("+mn.join("+-")+")":"")+(sy.length?" en "+sy.join("/"):"")+(it.length?", int "+(it.length>1?it[0]+"–"+it[it.length-1]:it[0]):"");
+  });
+}
+function descMin(items){
+  const mapa=new Map();
+  items.forEach(r=>["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{
+    const m=r[g+"_Min"+i];if(!m)return;
+    const st=(r[g+"_Style"+i]||"").toLowerCase(),key=m.toLowerCase()+"|"+st;
+    const o=mapa.get(key)||{m,st,g,v:[]};
+    const e=r[g+"_Est"+i];if(e!==""&&!isNaN(+e))o.v.push(+e);
+    mapa.set(key,o);
+  })));
+  const arr=[...mapa.values()].map(o=>{
+    let est="",med=-1;
+    if(o.v.length){
+      const mx=Math.max(...o.v),mn=Math.min(...o.v);med=o.v.reduce((a,b)=>a+b,0)/o.v.length;
+      if(mx===0)est="(tr)";
+      else if(mx===mn)est="("+mx+"%)";
+      else est="(~"+(med>=10?Math.round(med):Math.round(med*10)/10)+"%)";
+    }
+    return{g:o.g,med,txt:o.m+(o.st?" "+o.st:"")+est};
+  });
+  arr.sort((x,y)=>(x.g===y.g?0:(x.g==="P"?-1:1))||y.med-x.med);
+  return arr.map(x=>x.txt);
+}
+function segmentar(items,tmin){
+  const sig=r=>[r.Alter1,r.Alter2].filter(Boolean).sort().join("+")||"sin";
+  const segs=[];
+  items.forEach(r=>{const s=sig(r),u=segs[segs.length-1];if(u&&u.sig===s)u.items.push(r);else segs.push({sig:s,items:[r]});});
+  while(segs.length>1){
+    let k=-1,best=Infinity;
+    segs.forEach((s,i)=>{const mm=mts(s.items);if(mm<tmin&&mm<best){best=mm;k=i;}});
+    if(k<0)break;
+    const a=Math.min(k,k>0?k-1:k+1);
+    segs.splice(a,2,{sig:segs[a].sig,items:segs[a].items.concat(segs[a+1].items)});
+  }
+  for(let i=segs.length-1;i>0;i--)if(segs[i].sig===segs[i-1].sig){segs[i-1].items=segs[i-1].items.concat(segs[i].items);segs.splice(i,1);}
+  return segs;
+}
+function descSeg(items){
+  const lit=items[0].Lithology||"litología sin definir";
+  const tx=uniq(items.map(r=>r.Texture).filter(Boolean)),zn=uniq(items.map(r=>r.Zona).filter(Boolean));
+  const alts=descAlt(items),mins=descMin(items);
+  let s=lit+(tx.length?", txt "+tx.join("/"):"");
+  s+=alts.length?", con alt "+unir(alts):", sin alteración registrada";
+  s+=mins.length?" y min de "+mins.join(", "):", sin mineralización registrada";
+  if(zn.length>1)s+=" (zona "+zn.join("/")+")";
+  return s;
+}
+function resumenHoyo(hole,tmin){
+  const R=ordenadas().filter(r=>r.Hole_Id===hole);if(!R.length)return "";
+  const lk=r=>(r.Lithology||"").toLowerCase();
+  const runs=[];
+  R.forEach(r=>{const u=runs[runs.length-1];if(u&&lk(u.items[0])===lk(r))u.items.push(r);else runs.push({items:[r]});});
+  const inc=runs.map((u,i)=>{const a=runs[i-1],b=runs[i+1];
+    return !!(a&&b&&lk(a.items[0])===lk(b.items[0])&&lk(u.items[0])!==lk(a.items[0])&&mts(u.items)<Math.min(mts(a.items),mts(b.items)));});
+  const bloques=[];
+  runs.forEach((u,i)=>{
+    if(inc[i]){if(bloques.length)bloques[bloques.length-1].inc.push(u.items);return;}
+    const b=bloques[bloques.length-1];
+    if(b&&lk(b.items[0])===lk(u.items[0]))b.items=b.items.concat(u.items);else bloques.push({items:u.items.slice(),inc:[]});
+  });
+  const rng=its=>[fnum(Math.min(...its.map(r=>+r.From))),fnum(Math.max(...its.map(r=>+r.To)))];
+  const partes=[];
+  bloques.forEach(b=>{
+    segmentar(b.items,tmin).forEach(sg=>{const [f,t]=rng(sg.items);partes.push({f,t,txt:descSeg(sg.items)});});
+    b.inc.forEach(its=>{const [f,t]=rng(its);partes.push({ad:true,f,t,txt:descSeg(its)});});
+  });
+  return partes.map((p,i)=>{
+    if(p.ad)return "adicionalmente se tiene "+p.txt+" entre los "+p.f+" y "+p.t+" m";
+    return (i===0?"El sondaje "+hole+" ":"")+"desde los "+p.f+" m hasta los "+p.t+" m se trata de "+p.txt;
+  }).join("; ")+".";
+}
+function tminActual(){const v=num($("tmin").value);return isNaN(v)||v<0?10:v;}
+function resumenTodos(tmin){
+  const hs=uniq(ordenadas().map(r=>r.Hole_Id));
+  return hs.map(h=>resumenHoyo(h,tmin)).join("\n\n");
+}
+function copiarTexto(txt){
+  if(!txt){toast("No hay texto",true);return;}
+  const fb=()=>{const x=document.createElement("textarea");x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copiado");}catch(e){toast("No se pudo copiar",true);}x.remove();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>toast("Copiado"),fb);else fb();
+}
+function bajarTexto(txt,nombre){
+  if(!txt){toast("No hay texto",true);return;}
+  bajarBlob(new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"}),nombre+"_"+fechaISO()+".txt");
 }
 
 /* ---------- ZIP (sin compresión, sin librerías) ---------- */
@@ -765,6 +818,8 @@ async function exportarZip(){
   try{
     const enc=new TextEncoder(),files=[],rot=$("rot").checked;
     TABLAS.forEach(t=>files.push({name:t.id+".csv",data:enc.encode("\ufeff"+csv(t))}));
+    files.push({name:"Quicklog_texto.txt",data:enc.encode("\ufeff"+textoQuicklog())});
+    files.push({name:"Resumen_sondaje_borrador.txt",data:enc.encode("\ufeff"+resumenTodos(tminActual()))});
     const idx=[["Hole_Id","From","To","Archivo","Metraje","Comentario"]];
     if(db){
       const all=await todasFotos(),por={};
@@ -876,21 +931,27 @@ $("grupos").addEventListener("change",e=>{
     else if(k==="Color")e.target.value=e.target.value.toLowerCase();
     else if(EST.indexOf(k)>=0){let x=e.target.value.replace("%","").replace(",",".").trim();e.target.value=/^(tr|traza|trazas)$/i.test(x)?"0":x;}
   }
-  revisarForm();
+  revelarMinerales();revisarForm();
 });
-const q=$("q");
-q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();agregar();}});
-q.addEventListener("input",e=>{
-  if(e.inputType==="insertLineBreak"||e.data==="\n"){q.value=q.value.replace(/\n/g," ");agregar();return;}
-  if(q.value.trim().indexOf("\n")>=0){
-    $("lote").value+=(($("lote").value?"\n":"")+q.value.trim());q.value="";limpiarAvisos();
-    $("det").open=true;toast("Varias líneas → pasaron a Lote. Toca 'Procesar lote'.");return;
-  }
-  onQ();
+$("grupos").addEventListener("input",vistaPrevia);
+$("f_Observations").addEventListener("input",vistaPrevia);
+$("grupos").addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||e.target.tagName==="TEXTAREA"||e.target.tagName==="BUTTON")return;
+  e.preventDefault();
+  const lista=[...document.querySelectorAll("#grupos input,#grupos select,#f_Observations")].filter(x=>x.offsetParent!==null);
+  const i=lista.indexOf(e.target);
+  if(i>=0&&i<lista.length-1){const n=lista[i+1];n.focus();if(n.select){try{n.select();}catch(_){}}}
 });
+$("f_Observations").addEventListener("change",revisarForm);
+$("btxt").onclick=()=>{if(!filas.length){toast("No hay datos",true);return;}$("txtq").value=textoQuicklog();};
+$("bres").onclick=()=>{if(!filas.length){toast("No hay datos",true);return;}lsSet("ql_tmin",String(tminActual()));$("txtr").value=resumenTodos(tminActual());};
+$("ctxtq").onclick=()=>{if(!$("txtq").value&&filas.length)$("txtq").value=textoQuicklog();copiarTexto($("txtq").value);};
+$("dtxtq").onclick=()=>{if(!$("txtq").value&&filas.length)$("txtq").value=textoQuicklog();bajarTexto($("txtq").value,"quicklog_texto");};
+$("ctxtr").onclick=()=>{if(!$("txtr").value&&filas.length)$("txtr").value=resumenTodos(tminActual());copiarTexto($("txtr").value);};
+$("dtxtr").onclick=()=>{if(!$("txtr").value&&filas.length)$("txtr").value=resumenTodos(tminActual());bajarTexto($("txtr").value,"resumen_sondaje_borrador");};
+$("calf").onchange=()=>{lsSet("ql_calf",$("calf").value);toast($("calf").value==="a"?"Fotos en calidad alta (si se pone lenta, vuelve a Normal)":"Fotos en calidad normal");};
 $("add").onclick=agregar;
 $("canc").onclick=cancelarEdicion;
-$("blote").onclick=procesarLote;
 $("expall").onclick=exportarTodo;
 $("zip").onclick=exportarZip;
 $("imp").onclick=()=>$("file").click();
@@ -910,7 +971,7 @@ $("mcerrar").onclick=cerrarVisor;
 $("modal").addEventListener("click",e=>{if(e.target.id==="modal")cerrarVisor();});
 
 // Autoguardado del borrador (también al pasar a la cámara u otra app) y advertencia de salida
-["grupos","f_Observations","q"].forEach(id=>{const e=$(id);e.addEventListener("input",progBorrador);e.addEventListener("change",progBorrador);});
+["grupos","f_Observations"].forEach(id=>{const e=$(id);e.addEventListener("input",progBorrador);e.addEventListener("change",progBorrador);});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")guardarBorrador();});
 window.addEventListener("pagehide",guardarBorrador);
 window.addEventListener("beforeunload",e=>{
@@ -926,6 +987,8 @@ if(!$("hole").value&&filas.length){$("hole").value=filas[filas.length-1].Hole_Id
 if(filas.length)$("f_Zona").value=filas[filas.length-1].Zona||"";
 $("fecha").value=hoy();
 $("ox").value=lsGet("ql_ox2",OX_DEF);
+$("calf").value=lsGet("ql_calf","n");
+$("tmin").value=lsGet("ql_tmin","10");
 /* ---------- PWA: instalar y funcionar sin internet ---------- */
 var estBase="";
 let instEv=null;
@@ -937,9 +1000,12 @@ async function usoApp(){
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();uso=" · Usado: "+((e.usage||0)/1048576).toFixed(1)+" MB";}}catch(e){}
   $("estado").textContent=(estBase+uso).replace(/^ · /,"");
 }
+const VERSION="v5 · 09/12/2026";
 async function estadoApp(){
-  const partes=[];
+  const partes=["Versión "+VERSION];
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    const habia=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(habia)toast("Hay una versión nueva. Cierra la app por completo y ábrela otra vez.");});
     try{await navigator.serviceWorker.register("./sw.js");await navigator.serviceWorker.ready;partes.push("✓ Listo para usar sin internet");}
     catch(e){partes.push("Modo sin internet no disponible");}
   }
