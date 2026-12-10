@@ -1,5 +1,5 @@
 // Quicklog DDH - service worker
-const CACHE = "quicklog-v11"; // <--- CAMBIADO A v11
+const CACHE = "quicklog-v12"; // <--- CAMBIADO A v12
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", e => {
