@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Log geológico DDH</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6f4a">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1d1d1b;--mu:#6b6b66;--bd:#d6d6cf;--ac:#1f6f4a;--acx:#fff;--er:#b3261e;--ok:#e3f1ea;--wr:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#201f1d;--tx:#eeeeea;--mu:#9b9b93;--bd:#3a3935;--ac:#4cc38a;--acx:#0d1f16;--er:#f2b8b5;--ok:#1d2b24;--wr:#f0c36a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+.w{max-width:960px;margin:0 auto}
+header{padding:14px 16px 4px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mu);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:10px 12px;padding:12px}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tabs{display:flex;gap:6px;margin:10px 12px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;padding:10px 14px;font-weight:600;border-radius:10px}
+.tabs button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.tab{display:none}
+.tab.on{display:block}
+details.opc{margin-top:10px}
+.g2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.g3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.oc{display:none}
+.gt{font-size:13px;font-weight:700;margin:12px 0 6px;color:var(--ac)}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
+input,textarea,select{width:100%;font-size:16px;padding:9px 8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-family:inherit}
+textarea{resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);border-color:var(--ac)}
+#avisos{color:var(--wr);font-size:13px;min-height:18px;margin-top:6px}
+button{font-size:15px;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700;width:100%;font-size:17px;padding:13px;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar button{flex:1;min-width:130px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:500;font-size:12px;white-space:nowrap}
+td.n,td.a{white-space:nowrap}
+td.a button{padding:2px 7px;font-size:14px}
+.ex{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}
+.ex span{flex:1;font-size:14px}
+.ex button{padding:7px 10px;font-size:14px}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--mu);font-size:14px}
+pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-radius:8px;border:1px solid var(--bd)}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;padding:12px;border-radius:10px;background:var(--tx);color:var(--bg);text-align:center;display:none;z-index:20}
+#toast.e{background:var(--er);color:#fff}
+.th{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.th div{position:relative;width:132px}
+.th img{width:100%;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);display:block}
+.th input,.vg input{font-size:13px;padding:6px;margin-top:4px;text-align:left}
+.th button{position:absolute;top:-6px;right:-6px;padding:0;width:24px;height:24px;border-radius:50%;font-size:13px;line-height:1;color:var(--er)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;overflow:auto;z-index:15;padding:12px}
+#modal .box{background:var(--card);border-radius:14px;padding:12px;max-width:760px;margin:0 auto}
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.vg div{position:relative}
+.vg div.big{grid-column:1/-1}
+.vg img{width:100%;border-radius:8px;display:block;cursor:zoom-in}
+.vg button{position:absolute;top:6px;right:6px;padding:4px 9px;color:var(--er)}
+.badge-alert{background:var(--er);color:#fff;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:bold;margin-left:6px;vertical-align:middle}
+footer{text-align:center;padding:24px 12px 40px;color:var(--mu);font-size:13px;line-height:1.5;border-top:1px solid var(--bd);margin-top:20px}
+footer b{color:var(--tx);font-size:14px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <h1>Log geológico DDH</h1>
+  <div class="sub">Log completo: litología, alteración, mineralización, zona, RQD, estructuras, vetillas y collar · con fotos · sin internet</div>
+  <div class="sub" id="estado" style="margin-top:4px"></div>
+  <button id="inst" style="display:none;margin-top:8px">⬇ Instalar como app</button>
+</header>
+
+<div class="card">
+  <div class="g">
+    <div><label>Hole_Id</label><input id="hole" autocapitalize="characters"></div>
+    <div><label>Geólogo</label><input id="geo"></div>
+    <div><label>Fecha</label><input id="fecha"></div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button data-tab="log" class="on">Log</button>
+  <button data-tab="rqd">RQD</button>
+  <button data-tab="strc">Estructuras</button>
+  <button data-tab="vein">Vetillas</button>
+  <button data-tab="collar">Sondaje</button>
+  <button data-tab="exp">Exportar <span id="alertaExp" style="display:none" class="badge-alert">!</span></button>
+</div>
+
+<!-- PESTAÑA LOG -->
+<div class="tab on" id="tab_log">
+<div class="card">
+  <div id="grupos"></div>
+
+  <div class="gt">Observations <span class="sub">(texto libre: va al final de la línea del quicklog)</span></div>
+  <textarea id="f_Observations" rows="2"></textarea>
+
+  <div class="gt">Fotos del intervalo <span class="sub" id="nfn"></span></div>
+  <div class="bar">
+    <button id="bcam">📷 Tomar foto</button>
+    <button id="bgal">🖼 Galería (varias)</button>
+  </div>
+  <div class="th" id="thumbs"></div>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="gal" accept="image/*" multiple hidden>
+
+  <div id="avisos"></div>
+  <div class="gt">Así saldrá en el texto del quicklog</div>
+  <pre id="vprev" style="min-height:44px"></pre>
+  <button class="p" id="add">Agregar intervalo</button>
+  <button id="canc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+</div>
+
+<div class="card">
+  <div class="sub" id="cnt" style="margin-bottom:6px"></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Hole</th><th>From–To</th><th>Zona</th><th>Lito</th><th>Txt / Color</th><th>Alteración</th><th>Prim. (óxidos)</th><th>Sec. (sulfuros)</th><th>Obs</th><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <div class="bar" style="margin-top:10px">
+    <button id="undo">Borrar último</button>
+    <button id="clr">Borrar todo</button>
+  </div>
+</div>
+</div>
+
+<!-- PESTAÑA RQD -->
+<div class="tab" id="tab_rqd">
+<div class="card">
+  <div class="gt" style="margin-top:0">Recuperación y RQD (por corrida)</div>
+  <div class="sub">Una corrida es lo que avanzó el barril entre dos tacos. Se guarda aparte del log geológico. RQD (m) = suma de piezas sanas ≥ 10 cm.</div>
+  <div class="g2" style="margin-top:8px">
+    <div><label>From (m)</label><input id="r_From" inputmode="decimal" enterkeyhint="next"></div>
+    <div><label>To (m)</label><input id="r_To" inputmode="decimal" enterkeyhint="next"></div>
+    <div><label>Recovery (m)</label><input id="r_Rec" inputmode="decimal" enterkeyhint="next"></div>
+    <div><label>RQD (m)</label><input id="r_RQD" inputmode="decimal" enterkeyhint="done"></div>
+  </div>
+  <pre id="rprev" style="min-height:24px;margin-top:10px"></pre>
+  <button class="p" id="radd">Agregar corrida</button>
+  <button id="rcanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+</div>
+<div class="card">
+  <div class="sub" id="rcnt" style="margin-bottom:6px"></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Hole</th><th>From–To</th><th>Rec (m)</th><th>RQD (m)</th><th>% Rec</th><th>% RQD</th><th>Clase</th><th></th></tr></thead>
+      <tbody id="rtb"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- PESTAÑA ESTRUCTURAS -->
+<div class="tab" id="tab_strc">
+<div class="card">
+  <div class="gt" style="margin-top:0">Registro de Estructuras</div>
+  <div class="sub">Metraje, ángulos y cinemática.</div>
+  <div class="g2" style="margin-top:8px">
+    <div><label>From (m)</label><input id="s_From" inputmode="decimal"></div>
+    <div><label>To (m)</label><input id="s_To" inputmode="decimal"></div>
+    <div><label>Alfa (Dip)</label><input id="s_Alpha" inputmode="decimal"></div>
+    <div><label>Veta (Azimut)</label><input id="s_Azimuth" inputmode="decimal"></div>
+    <div><label>Type of Structure (strc)</label><input id="s_Strc" autocapitalize="characters"></div>
+    <div><label>Cinemática (Cx)</label><input id="s_Cx" autocapitalize="characters"></div>
+    <div><label>Rake</label><input id="s_Rake" inputmode="decimal"></div>
+    <div><label>Pitch</label><input id="s_Pitch" inputmode="decimal"></div>
+  </div>
+  <div class="gt">Comments</div>
+  <textarea id="s_Comments" rows="2"></textarea>
+  <button class="p" id="sadd">Agregar estructura</button>
+  <button id="scanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+</div>
+<div class="card">
+  <div class="sub" id="scnt" style="margin-bottom:6px"></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Hole</th><th>From–To</th><th>Alfa</th><th>Azimut</th><th>Strc</th><th>Cx</th><th>Rake</th><th>Pitch</th><th>Comentarios</th><th></th></tr></thead>
+      <tbody id="stb"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- PESTAÑA VETILLAS -->
+<div class="tab" id="tab_vein">
+<div class="card">
+  <div class="gt" style="margin-top:0">Conteo de Vetillas (por tramo)</div>
+  <div class="sub">Registra las vetillas en el intervalo actual. Para múltiples ángulos, sepáralos con coma (ej. 45, 50, 60).</div>
+  <div class="g2" style="margin-top:8px">
+    <div><label>From (m)</label><input id="v_From" inputmode="decimal"></div>
+    <div><label>To (m)</label><input id="v_To" inputmode="decimal"></div>
+    <div><label>Type (tipo)</label><input id="v_Type" autocapitalize="characters"></div>
+    <div><label>Halo</label><input id="v_Halo" autocapitalize="characters"></div>
+    <div><label>Grosor (mm)</label><input id="v_Thickness" inputmode="decimal"></div>
+    <div><label>Cantidad (N°)</label><input id="v_Quantity" inputmode="numeric"></div>
+    <div><label>Ángulos Alfa</label><input id="v_Alpha" placeholder="Ej: 45, 50"></div>
+    <div><label>Ángulos Beta</label><input id="v_Beta" placeholder="Ej: 30, 35"></div>
+  </div>
+  <div class="gt">Comments</div>
+  <textarea id="v_Comments" rows="2"></textarea>
+  <button class="p" id="vadd">Agregar vetillas</button>
+  <button id="vcanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+</div>
+<div class="card">
+  <div class="sub" id="vcnt" style="margin-bottom:6px"></div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Hole</th><th>From–To</th><th>Type</th><th>Halo</th><th>Grosor</th><th>Cant</th><th>Alfa</th><th>Beta</th><th>Comentarios</th><th></th></tr></thead>
+      <tbody id="vtb"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- PESTAÑA SONDAJE -->
+<div class="tab" id="tab_collar">
+<div class="card">
+  <div class="gt" style="margin-top:0" id="chole">Datos del sondaje</div>
+  <div class="sub">Se guardan por Hole_Id y salen en la tabla Collar. <span id="ctd"></span></div>
+  <div class="g2" id="collarForm" style="margin-top:8px"></div>
+</div>
+</div>
+
+<!-- PESTAÑA EXPORTAR -->
+<div class="tab" id="tab_exp">
+<div class="card">
+  <div class="gt" style="margin-top:0">Texto para tu reporte</div>
+  <button class="p" id="btxt" style="margin-top:0">Generar texto del quicklog</button>
+  <textarea id="txtq" rows="8" placeholder="Aquí aparece una línea por intervalo, lista para pegar en tu reporte." style="margin-top:8px" spellcheck="false"></textarea>
+  <div class="bar" style="margin-top:8px"><button id="ctxtq">Copiar</button><button id="dtxtq">Descargar .txt</button></div>
+
+  <div class="gt">Resumen del sondaje (borrador para que lo edites)</div>
+  <div style="display:flex;gap:8px;align-items:flex-end">
+    <div style="flex:1"><label>Tramo mínimo (m) para separar zonas</label><input id="tmin" inputmode="decimal"></div>
+    <button id="bres" style="flex:1">Generar resumen</button>
+  </div>
+  <textarea id="txtr" rows="9" placeholder="El resumen se arma agrupando intervalos de igual litología y alteración. Es una guía: edítalo a tu criterio." style="margin-top:8px" spellcheck="false"></textarea>
+  <div class="bar" style="margin-top:8px"><button id="ctxtr">Copiar</button><button id="dtxtr">Descargar .txt</button></div>
+</div>
+
+<div class="card">
+  <div class="gt" style="margin-top:0; color:var(--er)">⚠️ RESPALDO DE SEGURIDAD (Obligatorio)</div>
+  <div class="sub">El teléfono puede borrar los datos si se queda sin memoria. Descarga el ZIP todos los días antes de apagar el equipo.</div>
+  <button class="p" id="zip" style="margin-top:10px; background:var(--er); border-color:var(--er)">Descargar Paquete ZIP (Datos + Fotos)</button>
+  <button id="xlsx" style="width:100%;margin-top:8px">Solo Excel (.xlsx)</button>
+  <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px;margin-top:10px"><input type="checkbox" id="rot" checked style="width:auto"> Rotular fotos en el ZIP</label>
+  <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="merge" style="width:auto"> Unir tramos idénticos</label>
+  <div id="exp"></div>
+  <div class="bar" style="margin-top:10px">
+    <button id="expall">Solo CSV</button>
+    <button id="imp">Importar CSV</button>
+    <button id="qcb">Revisar</button>
+    <button id="nrm">Normalizar</button>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+  </div>
+  <pre id="qc" style="display:none;margin-top:10px"></pre>
+</div>
+
+<div class="card">
+  <div class="gt" style="margin-top:0">Ajustes</div>
+  <details>
+    <summary>Calidad de fotos</summary>
+    <select id="calf" style="margin-top:8px"><option value="n">Normal</option><option value="a">Alta</option></select>
+  </details>
+  <details>
+    <summary>Códigos propios</summary>
+    <div id="extras"></div>
+    <button id="bext" style="margin-top:8px">Guardar códigos</button>
+  </details>
+  <details>
+    <summary>Códigos de óxidos</summary>
+    <textarea id="ox" rows="2" style="margin-top:8px"></textarea>
+    <button id="box" style="margin-top:8px">Guardar lista</button>
+  </details>
+</div>
+</div>
+
+<!-- FOOTER CON CRÉDITOS -->
+<footer>
+  <div>App configurada y optimizada por <br><b>"Geologist_in_problems"</b> (Renberth Condori)</div>
+  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 7.0 · Funciona 100% offline</div>
+</footer>
+
+</div>
+
+<div id="modal"><div class="box">
+  <div style="display:flex;gap:8px;align-items:center">
+    <b id="mt" style="flex:1"></b><button id="mcerrar">Cerrar</button>
+  </div>
+  <div class="bar" style="margin-top:8px">
+    <button id="mcam">📷 Tomar foto</button>
+    <button id="mgal">🖼 Galería</button>
+  </div>
+  <div class="vg" id="vg"></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function safeText(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
+
+const ALTF=[1,2].reduce((a,n)=>a.concat(["Alter"+n,"Miner_"+n,"Style_"+n,"Inten_"+n,"Est_Alt"+n]),[]);
+const MINF=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].reduce((b,i)=>b.concat([g+"_Min"+i,g+"_Style"+i,g+"_Est"+i]),[])),[]);
+const FIELDS=["From","To","Lithology","Texture","Color","Zona"].concat(ALTF,MINF,["Au_gt","Ag_ozt","S_pct","Observations"]);
+const minCampos=g=>[1,2,3,4].reduce((a,i)=>a.concat([[g+"_Min"+i,"Min"+i],[g+"_Style"+i,"Style"+i],[g+"_Est"+i,"Estimat_"+i]]),[]);
+const altCampos=n=>[["Alter"+n,"Alter"+n],["Miner_"+n,"Miner"+n],["Style_"+n,"Style"+n],["Inten_"+n,"Inten"+n],["Est_Alt"+n,"Est%"]];
+const COLLAR_F=[["UTM_E","UTM E"],["UTM_N","UTM N"],["Elevation","Elevation"],["TD","TD"],["Azimuth","Azimut"],["Dip","Dip"],["PQ_m","PQ m"],["HQ_m","HQ m"],["NQ_m","NQ m"],["Logged_by","Logged by"],["Date_start","Date start"],["Date_end","Date end"],["Check_by","Check by / date"]];
+
+const GRUPOS=[
+ {t:"Intervalo y litología",cls:"g2",campos:[["From","From"],["To","To"],["Lithology","Lithology"],["Texture","Texture"],["Color","Color"],["Zona","Zona"]]},
+ {t:"Alteración 1",cls:"g2",campos:altCampos(1)},
+ {t:"Alteración 2",cls:"g2",campos:altCampos(2)},
+ {t:"Main economic · mineralización primaria (óxidos)",cls:"g3",g:"P",campos:minCampos("P")},
+ {t:"Sec economic · mineralización secundaria (sulfuros)",cls:"g3",g:"S",campos:minCampos("S")},
+ {t:"Geoquímica (opcional)",cls:"g3",opc:true,campos:[["Au_gt","Au g/t"],["Ag_ozt","Ag oz/t"],["S_pct","S %"]]}
+];
+const LIB={"LITH": ["UND", "VET", "COB", "ALU", "BOF", "COL", "FVL", "FVLGLA", "MORR", "AND", "ANDsv", "ASH", "BLT", "DAC", "DACsv", "LATsv", "PRIOL", "RIOD", "RIODBX", "RIODsv", "RIODsvBX", "RIOL", "RIOLsv", "TRAsv", "TRQa", "IGN", "LAP", "LAP-l", "LP", "LP-l", "PVF", "TUF", "TUFf", "TUFg", "TUFs", "TUFf-l", "TUFg-l", "TUFL", "TUFx", "TUFxl", "AMZ", "APL", "DIO", "GRD", "GRT", "LAM", "MZT", "MZD", "MZG", "PQF", "QZD", "QZM", "QZMD", "TNL", "ABX", "BX", "BXC", "BXF", "BXFm", "BXFm-rt", "BXH", "BXV", "BXT", "ARE", "CLZ", "CONG", "CVOL", "DOL", "FERR", "GRAW", "LIM", "LA", "LUT", "HOR", "MAR", "PIZ", "QZT", "SK", "SKN"], "TEXT": ["afn", "amg", "band", "cap", "clt", "unc", "cock", "coll", "comb", "cru", "cryst", "cts", "fan", "fc", "fcs", "ff", "fino", "fm", "fms", "frag", "gnb", "gran", "GrnC", "GrnF", "GrnM", "lamn", "mass", "mdt", "mxs", "oblt", "pkt", "porf", "sac", "sphe", "vug", "wkt", "zeb"], "MIN": ["ac", "Ag", "alm", "andl", "ang", "ank", "apy", "at", "Au", "az", "ba", "bn", "br", "cal", "cc", "cc.", "cer", "chc", "COB", "cpy", "cry", "cry-mc", "Cu", "cup", "cv", "en", "ep", "ep-cal", "femo", "gn", "go", "go-jar", "hem", "hem-go", "hem-go-jar", "hem-go-lmn", "hem-jar", "hem-lmn", "jar", "lmn", "lmn-go", "mc", "mcs", "mgt", "Mnox", "mo", "neo", "orp", "po", "prous", "py", "pyph", "pyrar", "qz", "rdn", "rlg", "rod", "S", "smt", "sph", "ten", "th", "tn", "Feox", "esc", "est", "mmt"], "MSTYLE": ["boxw", "diss", "fenoX", "fill", "frag", "frc", "mtx", "ov", "pat", "perv", "shvn", "stkw", "vn", "vet", "vs", "drag", "oq", "patn"], "ALT": ["AA", "AI", "ACT", "ALB", "ARG", "BT", "C", "CBT", "CLO", "CLS", "COB", "CP", "CS", "DEC", "decarb", "END", "EPI", "EXO", "HEM", "MBL", "PH", "PH-ARG", "PO", "PRO", "QD", "QDc", "QK", "QZ", "RF", "SA", "SA1", "SA2", "SAC", "SACP", "SAF", "SAG", "SC", "SC1", "SC2", "SCC", "SCP", "SCRE", "SER", "SG", "SGC", "SGD", "SGM", "SG1", "SG2", "SG3", "SG4", "SIL", "SM", "SO", "SOC", "SP", "SR", "SV", "TUR"], "ASTYLE": ["FC", "FRC", "LT", "MN", "MTX", "OV", "PAT", "PCH", "PH", "PV", "SEL", "STC", "VN", "VS", "OQ"], "AMIN": ["act", "adu", "alu", "alu-clay", "alu-dick", "alu-kln", "alu0", "al-kln-pyp", "alu-pyph", "al-pyp-kln", "andr", "anh", "bt", "bt2", "cal", "cc", "chd", "cl", "cl-cal", "clay", "dick", "diop", "dol", "dsp", "eccq", "ep", "fkbq", "gnt", "gross", "gyp", "hbl", "hem", "hmm", "ill", "ill-alu", "ill-smec", "kln", "kln-ill", "kln-pyph", "mgt", "musc", "olg", "oliv", "px", "py", "pyph", "pyph-kln", "pyr", "pyro", "qz", "qz-alu", "qz-alu-cly", "qz-cal-cly", "qz-clay", "qz-tor", "san", "sd", "ser", "ser-cal", "ser-cl", "ser-cl-cal", "sil", "smec", "spc", "tor", "tre", "tug", "wo"], "INT": ["VW", "W", "M", "S", "VS"], "ZONE": ["COB", "Mx", "Ox", "S", "RF"]};
+const OX_DEF="az,at,br,cry,cry-mc,cup,go,go-jar,hem,hem-go,hem-go-jar,hem-go-lmn,hem-jar,hem-lmn,jar,lmn,lmn-go,mc,mgt,mnox,feox,tn,neo,cer,ang,chc,smt,esc";
+const SULF=new Set("ac,apy,bn,cc,cc.,cpy,cv,en,femo,gn,mcs,mo,po,prous,py,pyrar,rlg,orp,sph,ten,th,est,mmt,s".split(","));
+const MAYUS=new Set(["Lithology","Alter1","Alter2","Inten_1","Inten_2","Style_1","Style_2"]);
+const ZONAS=[["","—"],["Ox","Ox · Óxidos"],["Mx","Mx · Mixtos"],["S","S · Sulfuros"],["RF","RF · Roca inalterada"],["COB","COB · Cobertura"]];
+let runs=[],collars={},filas=[],structures=[],veinlets=[],db=null,pend=[],fotoTarget=null,editId=null,editSid=null,editVid=null,visorUrls=[],adding=false,draftT=null;
+const BORRADOR="__borrador__";
+
+const num=s=>parseFloat(String(s).trim().replace(",","."));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"e":"";e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",3000);}
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){toast("No se pudo guardar. Exporta tus datos.",true);}}
+function save(){lsSet("ql_filas",JSON.stringify(filas));}
+function saveStrc(){lsSet("ql_structures",JSON.stringify(structures));}
+function saveVein(){lsSet("ql_veinlets",JSON.stringify(veinlets));}
+function hoy(){const d=new Date();return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();}
+
+function checkBackup(){
+  const last=lsGet("ql_last_export","0");
+  const now=Date.now();
+  const diffDias=(now - parseInt(last))/(1000*60*60*24);
+  if((filas.length>10||runs.length>5||structures.length>5||veinlets.length>5) && diffDias>1){
+    $("alertaExp").style.display="inline-block";
+  } else {
+    $("alertaExp").style.display="none";
+  }
+}
+
+/* ---------- formulario ---------- */
+(function(){
+  const c=$("grupos");
+  GRUPOS.forEach(gr=>{
+    let cont=c;
+    if(gr.opc){
+      const d=document.createElement("details");d.className="opc";
+      const sm=document.createElement("summary");sm.textContent=gr.t;d.appendChild(sm);c.appendChild(d);cont=d;
+    }else{
+      const t=document.createElement("div");t.className="gt";t.textContent=gr.t;c.appendChild(t);
+    }
+    const g=document.createElement("div");g.className=gr.cls;if(gr.opc)g.style.marginTop="8px";cont.appendChild(g);
+    gr.campos.forEach(([k,lab],ix)=>{
+      const d=document.createElement("div");
+      if(gr.g){const slot=Math.floor(ix/3)+1;if(slot>2){d.className="oc";d.dataset.slot=slot;d.dataset.g=gr.g;}}
+      const l=document.createElement("label");l.textContent=lab;
+      let i;
+      if(k==="Zona"){
+        i=document.createElement("select");
+        ZONAS.forEach(([v,tx])=>{const op=document.createElement("option");op.value=v;op.textContent=tx;i.appendChild(op);});
+      }else{
+        i=document.createElement("input");
+        if(k==="From"||k==="To"||/_Est\d$|^Est_Alt\d$|^(Au_gt|Ag_ozt|S_pct)$/.test(k))i.setAttribute("inputmode","decimal");
+        i.setAttribute("autocapitalize",MAYUS.has(k)?"characters":"none");
+        i.setAttribute("autocomplete","off");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
+        i.setAttribute("enterkeyhint","next");
+      }
+      i.id="f_"+k;
+      d.appendChild(l);d.appendChild(i);g.appendChild(d);
+    });
+    if(gr.g){
+      const b=document.createElement("button");b.type="button";b.textContent="+ mineral";b.style.marginTop="8px";
+      b.onclick=()=>masMineral(gr.g);cont.appendChild(b);
+    }
+  });
+})();
+function revelarMinerales(reiniciar){
+  ["P","S"].forEach(g=>{
+    let max=2;
+    for(let i=3;i<=4;i++)if(["Min","Style","Est"].some(x=>$("f_"+g+"_"+x+i).value.trim()))max=i;
+    document.querySelectorAll('.oc[data-g="'+g+'"]').forEach(d=>{
+      const mostrar=+d.dataset.slot<=max;
+      if(mostrar)d.style.display="block";
+      else if(reiniciar)d.style.display="none";
+    });
+  });
+  document.querySelectorAll("details.opc").forEach(d=>{
+    const hay=[...d.querySelectorAll("input")].some(x=>x.value.trim());
+    if(hay)d.open=true;else if(reiniciar)d.open=false;
+  });
+}
+function masMineral(g){
+  for(let i=3;i<=4;i++){
+    const ds=[...document.querySelectorAll('.oc[data-g="'+g+'"][data-slot="'+i+'"]')];
+    if(ds.length&&ds[0].style.display!=="block"){ds.forEach(d=>d.style.display="block");$("f_"+g+"_Min"+i).focus();return;}
+  }
+  toast("Máximo 4 minerales por grupo");
+}
+
+/* ---------- clasificación óxido / sulfuro ---------- */
+function getOx(){return new Set(lsGet("ql_ox2",OX_DEF).split(",").map(s=>s.trim().toLowerCase()).filter(Boolean));}
+function tipo(min){
+  const c=min.split(/[+\-\/]+/)[0].trim().toLowerCase();
+  if(getOx().has(c)||/ox/.test(c))return "P";
+  return SULF.has(c)?"S":"S?";
+}
+function migZona(z){return({"Óxidos":"Ox","Mixtos":"Mx","Sulfuros":"S"})[z]||z||"";}
+
+/* ---------- librería: normalizar códigos ---------- */
+const CAMPOS_LIB=[["Lithology","LITH","U"],["Texture","TEXT","L"],["Zona","ZONE",""],
+ ["Alter1","ALT","U"],["Miner_1","AMIN","L"],["Style_1","ASTYLE","U"],["Inten_1","INT","U"],
+ ["Alter2","ALT","U"],["Miner_2","AMIN","L"],["Style_2","ASTYLE","U"],["Inten_2","INT","U"]];
+["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{CAMPOS_LIB.push([g+"_Min"+i,"MIN","L"],[g+"_Style"+i,"MSTYLE","L"]);}));
+const EST=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].map(i=>g+"_Est"+i)),[]).concat(["Est_Alt1","Est_Alt2"]);
+let extra={},IDX={};
+try{extra=JSON.parse(lsGet("ql_extra","{}"));}catch(e){extra={};}
+function idx(g){
+  if(!IDX[g]){const m=new Map();LIB[g].concat(extra[g]||[]).forEach(c=>{const k=c.toLowerCase();if(!m.has(k))m.set(k,c);});IDX[g]=m;}
+  return IDX[g];
+}
+function canon(g,v,fb){
+  v=String(v==null?"":v).trim();if(!v)return{v:"",ok:true,bad:[]};
+  if(g==="TEXT")v=v.replace(/\s+/g,"-");
+  const m=idx(g),k=v.toLowerCase();
+  if(m.has(k))return{v:m.get(k),ok:true,bad:[]};
+  const cs=x=>fb==="U"?x.toUpperCase():fb==="L"?x.toLowerCase():x;
+  const parts=v.split(/(\+-|\+|\/|-)/);
+  if(parts.length>1){
+    const bad=parts.filter((x,i)=>i%2===0&&!(x&&m.has(x.toLowerCase())));
+    const dev=parts.map((x,i)=>i%2===0?(m.has(x.toLowerCase())?m.get(x.toLowerCase()):cs(x)):x).join("");
+    return{v:dev,ok:!bad.length,bad};
+  }
+  return{v:cs(v),ok:false,bad:[v]};
+}
+function osa(a,b){
+  const m=a.length,n=b.length,d=[];
+  for(let i=0;i<=m;i++)d[i]=[i];
+  for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function cercanos(g,v){
+  const k=String(v).toLowerCase(),lim=k.length>4?2:1,out=[];
+  idx(g).forEach((c,low)=>{
+    if(Math.abs(low.length-k.length)>lim)return;
+    let d=osa(low,k);
+    if(k.length>=2&&low.startsWith(k))d=Math.min(d,0.5);
+    if(d<=lim)out.push([d,c]);
+  });
+  return out.sort((x,y)=>x[0]-y[0]).slice(0,3).map(x=>x[1]);
+}
+function etq(k){return k.replace(/^P_/,"Prim. ").replace(/^S_/,"Sec. ").replace("Lithology","Litología").replace("Texture","Textura");}
+function normalizarVals(v){
+  const vals=Object.assign({},v),avisos=[];let nunk=0;
+  CAMPOS_LIB.forEach(([k,g,fb])=>{
+    const x=vals[k];if(!x)return;
+    const c=canon(g,x,fb);vals[k]=c.v;
+    if(!c.ok){nunk++;const b=c.bad[0],sg=cercanos(g,b);avisos.push(etq(k)+' "'+c.bad.join('", "')+'" no está en la librería'+(sg.length?" (¿"+sg.join(", ")+"?)":""));}
+  });
+  if(vals.Color)vals.Color=String(vals.Color).toLowerCase();
+  EST.forEach(k=>{
+    let x=String(vals[k]==null?"":vals[k]).replace("%","").replace(",",".").trim();
+    if(/^(tr|traza|trazas)$/i.test(x))x="0";
+    vals[k]=x;
+    if(x!==""&&(isNaN(+x)||+x<0||+x>100))avisos.push(etq(k)+' "'+x+'": usa un número de 0 a 100 (0 = trazas)');
+  });
+  ["Au_gt","Ag_ozt","S_pct"].forEach(k=>{
+    const x=String(vals[k]==null?"":vals[k]).replace(",",".").trim();vals[k]=x;
+    if(x!==""&&(isNaN(+x)||+x<0))avisos.push(k+' "'+x+'": debe ser un número ≥ 0');
+  });
+  return{vals,avisos,nunk};
+}
+function limpiarAvisos(){$("avisos").textContent="";}
+function revisarForm(){
+  const v=leer(),r=normalizarVals(v),av=r.avisos.slice();
+  [1,2,3,4].forEach(i=>{
+    const p=v["P_Min"+i],q2=v["S_Min"+i];
+    if(p&&tipo(p)==="S")av.push('Prim. Min'+i+' "'+p+'" es sulfuro: ¿va en secundaria?');
+    if(q2&&tipo(q2)==="P")av.push('Sec. Min'+i+' "'+q2+'" es óxido: ¿va en primaria?');
+  });
+  $("avisos").textContent=av.join(" · ");
+  vistaPrevia();
+}
+function vistaPrevia(){
+  const v=normalizarVals(leer()).vals,d=num(v.From),h=num(v.To);
+  $("vprev").textContent=(!isNaN(d)&&!isNaN(h)&&h>d)?lineaQuicklog(v):"";
+}
+
+/* ---------- formulario: leer / borrador ---------- */
+function leer(){const o={};FIELDS.forEach(k=>o[k]=$("f_"+k).value.trim());return o;}
+function hayBorrador(){
+  if(pend.length||editId)return true;
+  return FIELDS.some(k=>k!=="From"&&k!=="Zona"&&$("f_"+k).value.trim());
+}
+function guardarBorrador(){
+  clearTimeout(draftT);
+  try{
+    if(!hayBorrador()){localStorage.removeItem("ql_borrador");return;}
+    localStorage.setItem("ql_borrador",JSON.stringify({f:leer(),e:editId}));
+  }catch(e){}
+}
+function progBorrador(){clearTimeout(draftT);draftT=setTimeout(guardarBorrador,400);}
+function restaurarBorrador(){
+  try{
+    const d=JSON.parse(lsGet("ql_borrador","null"));if(!d)return;
+    if(d.e&&filas.some(f=>f.id===d.e)){editId=d.e;setEdit(true);}
+    if(d.f)FIELDS.forEach(k=>{if(d.f[k]!=null&&d.f[k]!=="")$("f_"+k).value=(k==="Zona"?migZona(d.f[k]):d.f[k]);});
+    revelarMinerales();vistaPrevia();
+    if(hayBorrador())toast("Borrador recuperado");
+  }catch(e){}
+}
+function maxTo(hole){const a=filas.filter(f=>f.Hole_Id===hole).map(f=>+f.To);return a.length?Math.max(...a):null;}
+function ajustarFrom(){
+  if(hayBorrador())return;
+  const t=maxTo($("hole").value.trim());
+  $("f_From").value=t===null?"":t.toFixed(2);
+  vistaPrevia();
+}
+function limpiar(){
+  const z=$("f_Zona").value;
+  FIELDS.forEach(k=>$("f_"+k).value="");
+  $("f_Zona").value=z;
+  const t=maxTo($("hole").value.trim());
+  if(t!==null)$("f_From").value=t.toFixed(2);
+  revelarMinerales(true);vistaPrevia();
+}
+function setEdit(on){
+  $("add").textContent=on?"Guardar cambios":"Agregar intervalo";
+  $("canc").style.display=on?"block":"none";
+  const r=on?filas.find(f=>f.id===editId):null;
+  $("nfn").textContent=r&&r.nf?"(ya tiene "+r.nf+" guardadas; las nuevas se suman)":"";
+}
+
+function addRec(v,interactive,eid){
+  const hole=$("hole").value.trim();
+  if(!hole)return{ok:false,msg:"Falta el Hole_Id"};
+  const d=num(v.From),h=num(v.To);
+  if(isNaN(d)||isNaN(h))return{ok:false,msg:"From y To deben ser números"};
+  if(h<=d)return{ok:false,msg:"To debe ser mayor que From"};
+  const nr=normalizarVals(v);v=nr.vals;
+  const old=eid?filas.find(f=>f.id===eid):null;
+  let warn="";
+  if(!old){
+    const pt=maxTo(hole);
+    if(pt!==null&&Math.abs(pt-d)>1e-6)warn="From "+d.toFixed(2)+" ≠ To anterior "+pt.toFixed(2);
+    if(warn&&interactive&&!confirm(warn+". ¿Agregar igual?"))return{ok:false,msg:"Cancelado"};
+  }
+  const rec={id:old?old.id:uid(),nf:old?(old.nf||0):0,Hole_Id:hole,Geologo:$("geo").value.trim(),Fecha:$("fecha").value.trim()};
+  FIELDS.forEach(k=>rec[k]=v[k]||"");
+  rec.From=d.toFixed(2);rec.To=h.toFixed(2);
+  if(old)filas.splice(filas.indexOf(old),1,rec);else filas.push(rec);
+  save();
+  return{ok:true,warn,rec,avisos:nr.avisos,nunk:nr.nunk};
+}
+async function agregar(){
+  if(adding)return;adding=true;
+  try{
+    const r=addRec(leer(),true,editId);
+    if(!r.ok){if(r.msg!=="Cancelado")toast(r.msg,true);return;}
+    let nfoto=0;pend.forEach(p=>clearTimeout(p.tm));
+    if(pend.length){
+      if(db){
+        try{for(const p of pend){await putFoto({id:p.id,rid:r.rec.id,blob:p.blob,t:p.t,m:p.m||"",c:p.c||""});r.rec.nf++;nfoto++;}save();}
+        catch(e){toast("No se pudieron guardar las fotos. Agrégalas con 📷 en la tabla",true);}
+      }
+      pend.forEach(p=>URL.revokeObjectURL(p.url));pend=[];renderThumbs();
+    }
+    const edit=!!editId;editId=null;setEdit(false);
+    render();checkBackup();
+    toast(r.rec.Hole_Id+" "+r.rec.From+"–"+r.rec.To+" m "+(edit?"actualizado":"agregado")+(nfoto?" · "+nfoto+" foto(s)":"")+(r.nunk?" · ⚠ "+r.nunk+" código(s) fuera de la librería":""));
+    limpiarAvisos();limpiar();guardarBorrador();$("f_To").focus();
+  }finally{adding=false;}
+}
+async function descartarFotosPend(){
+  pend.forEach(p=>clearTimeout(p.tm));
+  const ids=pend.map(p=>p.id);
+  pend.forEach(p=>URL.revokeObjectURL(p.url));pend=[];renderThumbs();
+  for(const id of ids){try{await delFoto(id);}catch(e){}}
+}
+async function cancelarEdicion(){
+  if(pend.length&&!confirm("Hay "+pend.length+" foto(s) sin guardar. ¿Descartarlas?"))return;
+  await descartarFotosPend();
+  editId=null;setEdit(false);limpiarAvisos();limpiar();guardarBorrador();
+}
+
+/* ---------- tabla Log ---------- */
+const pct=e=>(e!==""&&+e===0)?"tr":(/^[\d.]+$/.test(e)?e+"%":e);
+function minStr(r,g){
+  const o=[];
+  for(let i=1;i<=4;i++){const m=r[g+"_Min"+i];if(!m)continue;o.push([m,r[g+"_Style"+i],r[g+"_Est"+i]!==""?pct(r[g+"_Est"+i]):""].filter(Boolean).join(" "));}
+  return o.join("; ");
+}
+function altStr(r){
+  return [1,2].map(i=>{const a=r["Alter"+i];if(!a)return "";return a+(r["Miner_"+i]?"("+r["Miner_"+i]+")":"")+(r["Style_"+i]?" "+r["Style_"+i]:"")+(r["Inten_"+i]?" "+r["Inten_"+i]:"");}).filter(Boolean).join(" / ");
+}
+function render(){
+  const tb=$("tb");tb.innerHTML="";
+  let nfT=0;
+  for(let i=filas.length-1;i>=0;i--){
+    const f=filas[i],tr=document.createElement("tr");nfT+=f.nf||0;
+    const cel=(t,c)=>{const td=document.createElement("td");td.textContent=t==null?"":t;if(c)td.className=c;tr.appendChild(td);};
+    cel(f.Hole_Id,"n");cel(f.From+"–"+f.To,"n");cel(f.Zona,"n");cel(f.Lithology);
+    cel([f.Texture,f.Color].filter(Boolean).join(" · "));
+    cel(altStr(f));cel(minStr(f,"P"));cel(minStr(f,"S"));
+    const o=f.Observations||"";cel(o.length>40?o.slice(0,40)+"…":o);
+    const td=document.createElement("td");td.className="a";
+    const e=document.createElement("button");e.textContent="✎";e.title="Editar";e.onclick=()=>editar(f.id);
+    const c=document.createElement("button");c.textContent="📷"+(f.nf?f.nf:"");c.title="Fotos";c.onclick=()=>abrirVisor(f.id);
+    const x=document.createElement("button");x.textContent="✕";x.title="Borrar";x.style.color="var(--er)";x.onclick=()=>borrar(f.id);
+    td.appendChild(e);td.appendChild(c);td.appendChild(x);tr.appendChild(td);tb.appendChild(tr);
+  }
+  $("cnt").textContent=filas.length+" intervalos · "+nfT+" fotos (más reciente arriba)";
+  if(typeof usoApp==="function")usoApp();
+}
+function editar(id){
+  const f=filas.find(x=>x.id===id);if(!f)return;
+  editId=id;
+  FIELDS.forEach(k=>$("f_"+k).value=f[k]||"");
+  $("hole").value=f.Hole_Id;
+  limpiarAvisos();revelarMinerales(true);vistaPrevia();
+  setEdit(true);
+  toast("Editando: corrige y toca Guardar cambios");
+  $("f_From").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function borrar(id){
+  const f=filas.find(x=>x.id===id);if(!f)return;
+  if(!confirm("¿Borrar este intervalo"+(f.nf?" y sus "+f.nf+" fotos":"")+"?"))return;
+  await borrarFotosDe(id);
+  filas.splice(filas.indexOf(f),1);save();
+  if(editId===id)cancelarEdicion();
+  render();ajustarFrom();
+}
+
+/* ---------- Estructuras ---------- */
+const STRUCT_F=[["From","From (m)"],["To","To (m)"],["Alpha","Alfa (Dip)"],["Azimuth","Veta (Azimut)"],["Strc","Type of Structure (strc)"],["Cx","Cinemática (Cx)"],["Rake","Rake"],["Pitch","Pitch"],["Comments","Comments"]];
+function renderStrc(){
+  const tb=$("stb");tb.innerHTML="";
+  for(let i=structures.length-1;i>=0;i--){
+    const s=structures[i],tr=document.createElement("tr");
+    const cel=(t,c)=>{const td=document.createElement("td");td.textContent=t==null?"":t;if(c)td.className=c;tr.appendChild(td);};
+    cel(s.Hole_Id,"n");cel(s.From+"–"+s.To,"n");cel(s.Alpha);cel(s.Azimuth);cel(s.Strc);cel(s.Cx);cel(s.Rake);cel(s.Pitch);cel(s.Comments);
+    const td=document.createElement("td");td.className="a";
+    const e=document.createElement("button");e.textContent="✎";e.onclick=()=>editarStrc(s.id);
+    const x=document.createElement("button");x.textContent="✕";x.style.color="var(--er)";x.onclick=()=>{if(confirm("¿Borrar estructura?")){structures=structures.filter(z=>z.id!==s.id);saveStrc();renderStrc();checkBackup();}};
+    td.appendChild(e);td.appendChild(x);tr.appendChild(td);tb.appendChild(tr);
+  }
+  $("scnt").textContent=structures.length+" estructuras registradas";
+}
+function agregarStrc(){
+  const hole=$("hole").value.trim();if(!hole){toast("Falta Hole_Id",true);return;}
+  const d=num($("s_From").value),h=num($("s_To").value);
+  if(isNaN(d)||isNaN(h)||h<=d){toast("From/To inválidos",true);return;}
+  const old=editSid?structures.find(x=>x.id===editSid):null;
+  const rec={id:old?old.id:uid(),Hole_Id:hole,Geologo:$("geo").value.trim(),Fecha:$("fecha").value.trim(),From:d.toFixed(2),To:h.toFixed(2),Alpha:$("s_Alpha").value.trim(),Azimuth:$("s_Azimuth").value.trim(),Strc:$("s_Strc").value.trim(),Cx:$("s_Cx").value.trim(),Rake:$("s_Rake").value.trim(),Pitch:$("s_Pitch").value.trim(),Comments:$("s_Comments").value.trim()};
+  if(old)structures.splice(structures.indexOf(old),1,rec);else structures.push(rec);
+  saveStrc();editSid=null;$("sadd").textContent="Agregar estructura";$("scanc").style.display="none";
+  ["s_To","s_Alpha","s_Azimuth","s_Strc","s_Cx","s_Rake","s_Pitch","s_Comments"].forEach(i=>$(i).value="");
+  $("s_From").value=h.toFixed(2);renderStrc();checkBackup();toast("Estructura guardada");
+}
+function editarStrc(id){
+  const s=structures.find(x=>x.id===id);if(!s)return;
+  editSid=id;$("hole").value=s.Hole_Id;
+  STRUCT_F.forEach(([k])=>$("s_"+k).value=s[k]||"");
+  $("sadd").textContent="Guardar cambios";$("scanc").style.display="block";
+}
+$("sadd").onclick=agregarStrc;
+$("scanc").onclick=()=>{editSid=null;$("sadd").textContent="Agregar estructura";$("scanc").style.display="none";["s_To","s_Alpha","s_Azimuth","s_Strc","s_Cx","s_Rake","s_Pitch","s_Comments"].forEach(i=>$(i).value="");};
+
+/* ---------- Vetillas ---------- */
+const VEIN_F=[["From","From (m)"],["To","To (m)"],["Type","Type"],["Halo","Halo"],["Thickness","Grosor"],["Quantity","Cantidad"],["Alpha","Alfa"],["Beta","Beta"],["Comments","Comments"]];
+function renderVein(){
+  const tb=$("vtb");tb.innerHTML="";
+  for(let i=veinlets.length-1;i>=0;i--){
+    const v=veinlets[i],tr=document.createElement("tr");
+    const cel=(t,c)=>{const td=document.createElement("td");td.textContent=t==null?"":t;if(c)td.className=c;tr.appendChild(td);};
+    cel(v.Hole_Id,"n");cel(v.From+"–"+v.To,"n");cel(v.Type);cel(v.Halo);cel(v.Thickness);cel(v.Quantity);cel(v.Alpha);cel(v.Beta);cel(v.Comments);
+    const td=document.createElement("td");td.className="a";
+    const e=document.createElement("button");e.textContent="✎";e.onclick=()=>editarVein(v.id);
+    const x=document.createElement("button");x.textContent="✕";x.style.color="var(--er)";x.onclick=()=>{if(confirm("¿Borrar registro de vetillas?")){veinlets=veinlets.filter(z=>z.id!==v.id);saveVein();renderVein();checkBackup();}};
+    td.appendChild(e);td.appendChild(x);tr.appendChild(td);tb.appendChild(tr);
+  }
+  $("vcnt").textContent=veinlets.length+" registros de vetillas";
+}
+function agregarVein(){
+  const hole=$("hole").value.trim();if(!hole){toast("Falta Hole_Id",true);return;}
+  const d=num($("v_From").value),h=num($("v_To").value);
+  if(isNaN(d)||isNaN(h)||h<=d){toast("From/To inválidos",true);return;}
+  const old=editVid?veinlets.find(x=>x.id===editVid):null;
+  const rec={id:old?old.id:uid(),Hole_Id:hole,Geologo:$("geo").value.trim(),Fecha:$("fecha").value.trim(),From:d.toFixed(2),To:h.toFixed(2),Type:$("v_Type").value.trim(),Halo:$("v_Halo").value.trim(),Thickness:$("v_Thickness").value.trim(),Quantity:$("v_Quantity").value.trim(),Alpha:$("v_Alpha").value.trim(),Beta:$("v_Beta").value.trim(),Comments:$("v_Comments").value.trim()};
+  if(old)veinlets.splice(veinlets.indexOf(old),1,rec);else veinlets.push(rec);
+  saveVein();editVid=null;$("vadd").textContent="Agregar vetillas";$("vcanc").style.display="none";
+  ["v_To","v_Type","v_Halo","v_Thickness","v_Quantity","v_Alpha","v_Beta","v_Comments"].forEach(i=>$(i).value="");
+  $("v_From").value=h.toFixed(2);renderVein();checkBackup();toast("Vetillas guardadas");
+}
+function editarVein(id){
+  const v=veinlets.find(x=>x.id===id);if(!v)return;
+  editVid=id;$("hole").value=v.Hole_Id;
+  VEIN_F.forEach(([k])=>$("v_"+k).value=v[k]||"");
+  $("vadd").textContent="Guardar cambios";$("vcanc").style.display="block";
+}
+$("vadd").onclick=agregarVein;
+$("vcanc").onclick=()=>{editVid=null;$("vadd").textContent="Agregar vetillas";$("vcanc").style.display="none";["v_To","v_Type","v_Halo","v_Thickness","v_Quantity","v_Alpha","v_Beta","v_Comments"].forEach(i=>$(i).value="");};
+
+/* ---------- fotos: IndexedDB ---------- */
+function openDB(){
+  return new Promise((res,rej)=>{
+    try{
+      const r=indexedDB.open("quicklog_fotos",1);
+      r.onupgradeneeded=()=>{const s=r.result.createObjectStore("fotos",{keyPath:"id"});s.createIndex("rid","rid",{unique:false});};
+      r.onsuccess=()=>{db=r.result;res(db);};
+      r.onerror=()=>rej(r.error);
+    }catch(e){rej(e);}
+  });
+}
+const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+const st=m=>db.transaction("fotos",m).objectStore("fotos");
+const fotosDe=rid=>rq(st("readonly").index("rid").getAll(rid)).then(a=>a.sort((x,y)=>x.t-y.t));
+const putFoto=o=>rq(st("readwrite").put(o));
+const delFoto=id=>rq(st("readwrite").delete(id));
+const todasFotos=()=>rq(st("readonly").getAll());
+const limpiarFotos=()=>rq(st("readwrite").clear());
+async function borrarFotosDe(rid){if(!db)return;try{const a=await fotosDe(rid);for(const f of a)await delFoto(f.id);}catch(e){}}
+
+function calidadFoto(){return lsGet("ql_calf","n")==="a"?{max:2400,q:0.86}:{max:1800,q:0.8};}
+async function comprimir(file){
+  const {max,q}=calidadFoto();
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"});}
+  catch(e){bmp=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file);});}
+  const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+  const k=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",q));
+}
+async function procesarArchivos(files){
+  if(!db){toast("Las fotos no están disponibles en este modo de apertura del archivo",true);return;}
+  const lista=Array.from(files);if(!lista.length)return;
+  const destino=fotoTarget;
+  toast("Procesando "+lista.length+" foto(s)…");
+  let n=0;
+  for(const f of lista){
+    try{
+      toast("Procesando foto "+(n+1)+" de "+lista.length+"…");
+      const b=await comprimir(f);
+      if(destino){
+        await putFoto({id:uid(),rid:destino,blob:b,t:Date.now(),m:"",c:""});
+        const r=filas.find(x=>x.id===destino);if(r)r.nf=(r.nf||0)+1;
+      }else{
+        const it={id:uid(),t:Date.now(),blob:b,url:URL.createObjectURL(b),m:"",c:""};
+        await putFoto({id:it.id,rid:BORRADOR,blob:b,t:it.t,m:"",c:""});
+        pend.push(it);
+      }
+      n++;
+    }catch(e){toast("No se pudo procesar una foto",true);}
+  }
+  if(destino){save();render();abrirVisor(destino);}else{renderThumbs();guardarBorrador();}
+  if(n)toast(n+" foto(s) lista(s)"+(destino?"":" (se guardarán con el intervalo)"));
+}
+function campoMeta(cont,obj,guardar){
+  const m=document.createElement("input");m.placeholder="metraje (m)";m.value=obj.m||"";m.maxLength=20;
+  m.setAttribute("inputmode","decimal");m.setAttribute("autocomplete","off");
+  const c=document.createElement("input");c.placeholder="comentario";c.value=obj.c||"";c.maxLength=90;c.setAttribute("autocomplete","off");
+  const upd=()=>{obj.m=m.value.trim();obj.c=c.value.trim();clearTimeout(obj.tm);obj.tm=setTimeout(()=>guardar(obj),500);};
+  m.addEventListener("input",upd);c.addEventListener("input",upd);
+  cont.appendChild(m);cont.appendChild(c);
+}
+function renderThumbs(){
+  const t=$("thumbs");t.innerHTML="";
+  pend.forEach((p,i)=>{
+    const d=document.createElement("div");
+    const im=document.createElement("img");im.src=p.url;
+    const b=document.createElement("button");b.textContent="✕";
+    b.onclick=async()=>{clearTimeout(p.tm);URL.revokeObjectURL(p.url);pend.splice(i,1);renderThumbs();try{await delFoto(p.id);}catch(e){}guardarBorrador();};
+    d.appendChild(im);d.appendChild(b);
+    campoMeta(d,p,o=>putFoto({id:o.id,rid:BORRADOR,blob:o.blob,t:o.t,m:o.m,c:o.c}).catch(()=>{}));
+    t.appendChild(d);
+  });
+}
+
+/* ---------- visor de fotos ---------- */
+async function abrirVisor(rid){
+  const r=filas.find(x=>x.id===rid);if(!r)return;
+  fotoTarget=rid;
+  visorUrls.forEach(u=>URL.revokeObjectURL(u));visorUrls=[];
+  $("mt").textContent=r.Hole_Id+"  "+r.From+"–"+r.To+" m";
+  const vg=$("vg");vg.innerHTML="";
+  let fs=[];
+  if(db){try{fs=await fotosDe(rid);}catch(e){}}
+  if(!fs.length){const d=document.createElement("div");d.className="sub";d.style.gridColumn="1/-1";d.textContent="Sin fotos en este intervalo.";vg.appendChild(d);}
+  fs.forEach(f=>{
+    const d=document.createElement("div");
+    const im=document.createElement("img");const u=URL.createObjectURL(f.blob);visorUrls.push(u);im.src=u;
+    im.onclick=()=>d.classList.toggle("big");
+    const b=document.createElement("button");b.textContent="Borrar";
+    b.onclick=async()=>{if(!confirm("¿Borrar esta foto?"))return;clearTimeout(f.tm);await delFoto(f.id);r.nf=Math.max(0,(r.nf||1)-1);save();render();abrirVisor(rid);};
+    d.appendChild(im);d.appendChild(b);
+    campoMeta(d,f,o=>putFoto({id:o.id,rid:o.rid,blob:o.blob,t:o.t,m:o.m,c:o.c}).catch(()=>{}));
+    vg.appendChild(d);
+  });
+  $("modal").style.display="block";
+}
+function cerrarVisor(){
+  $("modal").style.display="none";fotoTarget=null;
+  visorUrls.forEach(u=>URL.revokeObjectURL(u));visorUrls=[];$("vg").innerHTML="";
+}
+
+/* ---------- exportar ---------- */
+const hasP=r=>[1,2,3,4].some(i=>r["P_Min"+i]),hasS=r=>[1,2,3,4].some(i=>r["S_Min"+i]),hasA=r=>r.Alter1||r.Alter2;
+const MC=[1,2,3,4].reduce((a,i)=>a.concat(["Min"+i,"Style"+i,"Estimat_"+i]),[]);
+const minRow=(r,g)=>[1,2,3,4].reduce((a,i)=>a.concat([r[g+"_Min"+i],r[g+"_Style"+i],r[g+"_Est"+i]]),[]);
+const claseRQD=p=>p<25?"Muy pobre":p<50?"Pobre":p<75?"Regular":p<90?"Buena":"Excelente";
+const COLLAR_COLS=["Hole_Id"].concat(COLLAR_F.map(x=>x[0]));
+function collarArr(){return Object.keys(collars).sort().map(h=>Object.assign({Hole_Id:h},collars[h]));}
+const TABLAS=[
+ {id:"Lithology",nom:"Lithology",cols:["Hole_Id","From","To","Lithology","Texture","Color"],
+  f:()=>true,row:r=>[r.Hole_Id,r.From,r.To,r.Lithology,r.Texture,r.Color]},
+ {id:"Texture",nom:"Texture",cols:["Hole_Id","From","To","Texture"],
+  f:r=>r.Texture,row:r=>[r.Hole_Id,r.From,r.To,r.Texture]},
+ {id:"Alteration",nom:"Alteration",cols:["Hole_Id","From","To","Alter1","Miner_1","Style_1","Inten_1","Estimat_Alt_1","Alter2","Miner_2","Style_2","Inten_2","Estimat_Alt_2"],
+  f:hasA,row:r=>[r.Hole_Id,r.From,r.To,r.Alter1,r.Miner_1,r.Style_1,r.Inten_1,r.Est_Alt1,r.Alter2,r.Miner_2,r.Style_2,r.Inten_2,r.Est_Alt2]},
+ {id:"Main_Economic_Min",nom:"Main economic mineralization",cols:["Hole_Id","From","To"].concat(MC),
+  f:hasP,row:r=>[r.Hole_Id,r.From,r.To].concat(minRow(r,"P"))},
+ {id:"Sec_Economic_Min",nom:"Sec economic mineralization",cols:["Hole_Id","From","To"].concat(MC),
+  f:hasS,row:r=>[r.Hole_Id,r.From,r.To].concat(minRow(r,"S"))},
+ {id:"Zone",nom:"Zone",cols:["Hole_Id","From","To","Zone"],
+  f:r=>r.Zona,row:r=>[r.Hole_Id,r.From,r.To,r.Zona]},
+ {id:"Comments",nom:"Comments",cols:["Hole_Id","From","To","Comments"],merge:false,
+  f:r=>r.Observations,row:r=>[r.Hole_Id,r.From,r.To,r.Observations]},
+ {id:"Geochemical",nom:"Geochemical",cols:["Hole_Id","From","To","Au_gt","Ag_ozt","S_pct"],
+  f:r=>r.Au_gt||r.Ag_ozt||r.S_pct,row:r=>[r.Hole_Id,r.From,r.To,r.Au_gt,r.Ag_ozt,r.S_pct]},
+ {id:"Recovery_RQD",nom:"Recovery / RQD",cols:["Hole_Id","From","To","Interval","Recovery","RQD","Recovery_pct","RQD_pct","RQD_Class"],merge:false,
+  src:()=>ordenadasRuns(),f:()=>true,
+  row:r=>{const t=+r.To-+r.From,p=+r.RQD/t*100;return[r.Hole_Id,r.From,r.To,t.toFixed(2),r.Recovery,r.RQD,(+r.Recovery/t*100).toFixed(1),p.toFixed(1),claseRQD(p)];}},
+ {id:"Structures",nom:"Estructuras",cols:["Hole_Id","From","To","Alpha","Azimuth","Strc","Cx","Rake","Pitch","Comments"],merge:false,
+  src:()=>structures.slice().sort((a,b)=>a.Hole_Id.localeCompare(b.Hole_Id)||(+a.From)-(+b.From)),f:()=>true,
+  row:r=>[r.Hole_Id,r.From,r.To,r.Alpha,r.Azimuth,r.Strc,r.Cx,r.Rake,r.Pitch,r.Comments]},
+ {id:"Veinlets",nom:"Vetillas",cols:["Hole_Id","From","To","Type","Halo","Thickness","Quantity","Alpha","Beta","Comments"],merge:false,
+  src:()=>veinlets.slice().sort((a,b)=>a.Hole_Id.localeCompare(b.Hole_Id)||(+a.From)-(+b.From)),f:()=>true,
+  row:r=>[r.Hole_Id,r.From,r.To,r.Type,r.Halo,r.Thickness,r.Quantity,r.Alpha,r.Beta,r.Comments]},
+ {id:"Collar",nom:"Collar",cols:COLLAR_COLS,merge:false,
+  src:()=>collarArr(),f:()=>true,row:r=>COLLAR_COLS.map(k=>r[k]||"")},
+ {id:"Quicklog_completo",nom:"Quicklog completo",cols:["Hole_Id","Geologo","Fecha"].concat(FIELDS),merge:false,
+  f:()=>true,row:r=>["Hole_Id","Geologo","Fecha"].concat(FIELDS).map(k=>r[k])}
+];
+function ordenadas(){return filas.slice().sort((a,b)=>a.Hole_Id.localeCompare(b.Hole_Id)||(+a.From)-(+b.From));}
+const esc=v=>{v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+function unirContiguos(rows){
+  const out=[];
+  rows.forEach(r=>{
+    const u=out[out.length-1];
+    if(u&&u[0]===r[0]&&u[2]===r[1]&&u.slice(3).join("\u0001")===r.slice(3).join("\u0001"))u[2]=r[2];
+    else out.push(r.slice());
+  });
+  return out;
+}
+function datos(t){
+  let rows=(t.src?t.src():ordenadas()).filter(t.f).map(t.row);
+  if(t.merge!==false&&$("merge").checked)rows=unirContiguos(rows);
+  return rows;
+}
+function sinDatos(){
+  if(filas.length||runs.length||structures.length||veinlets.length||Object.keys(collars).length)return false;
+  toast("No hay datos",true);return true;
+}
+function csv(t){return [t.cols.join(",")].concat(datos(t).map(r=>r.map(esc).join(","))).join("\n");}
+function fechaISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function bajarBlob(blob,nombre){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nombre;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+}
+function bajar(t){
+  if(sinDatos())return;
+  bajarBlob(new Blob(["\ufeff"+csv(t)],{type:"text/csv;charset=utf-8"}),"quicklog_"+t.id+"_"+fechaISO()+".csv");
+  lsSet("ql_last_export",String(Date.now()));checkBackup();
+}
+function copiar(t){
+  if(sinDatos())return;
+  const lim=v=>String(v==null?"":v).replace(/[\t\r\n]+/g," ");
+  const filasTxt=datos(t).map(r=>r.map(lim).join("\t"));
+  const txt=($("hdr").checked?[t.cols.join("\t")]:[]).concat(filasTxt).join("\n");
+  const fb=()=>{const x=document.createElement("textarea");x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copiado: pega en Excel");}catch(e){toast("No se pudo copiar",true);}x.remove();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>toast("Copiado: pega en Excel"),fb);else fb();
+  lsSet("ql_last_export",String(Date.now()));checkBackup();
+}
+(function(){
+  const c=$("exp");
+  TABLAS.forEach(t=>{
+    const d=document.createElement("div");d.className="ex";
+    const s=document.createElement("span");s.textContent=t.nom;
+    const b1=document.createElement("button");b1.textContent="CSV";b1.onclick=()=>bajar(t);
+    const b2=document.createElement("button");b2.textContent="Copiar";b2.onclick=()=>copiar(t);
+    d.appendChild(s);d.appendChild(b1);d.appendChild(b2);c.appendChild(d);
+  });
+})();
+function exportarTodo(){
+  if(sinDatos())return;
+  TABLAS.forEach((t,i)=>setTimeout(()=>bajar(t),i*450));
+  toast("Descargando "+TABLAS.length+" CSV (permite descargas múltiples si Chrome lo pide)");
+}
+
+/* ---------- texto del quicklog y resumen ---------- */
+const fnum=x=>{const n=+x;return isNaN(n)?String(x):String(Math.round(n*100)/100);};
+const estTxt=e=>(e===""||e==null)?"":(+e===0?"(tr)":"("+e+"%)");
+function minItems(r){
+  const o=[];
+  ["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{const m=r[g+"_Min"+i];if(!m)return;const st=r[g+"_Style"+i];o.push(m+(st?" "+st:"")+estTxt(r[g+"_Est"+i]));}));
+  return o;
+}
+function lineaQuicklog(r){
+  const cab=[r.Lithology,r.Texture,r.Color].filter(Boolean).join(", ");
+  const alts=[1,2].map(n=>{const a=r["Alter"+n];if(!a)return "";return "alt"+n+" "+a+(r["Miner_"+n]?"("+r["Miner_"+n]+")":"")+(r["Style_"+n]?" "+r["Style_"+n]:"")+(r["Est_Alt"+n]!==""&&r["Est_Alt"+n]!=null?(+r["Est_Alt"+n]===0?" tr":" "+r["Est_Alt"+n]+"%"):"")+(r["Inten_"+n]?", int "+r["Inten_"+n]:"");}).filter(Boolean);
+  const mins=minItems(r);
+  const obs=String(r.Observations||"").replace(/\s*\n+\s*/g," ").trim().replace(/[;.\s]+$/,"");
+  const cola=[obs,r.Zona?"zona: "+r.Zona:""].filter(Boolean).join("; ");
+  let s=[fnum(r.From)+"-"+fnum(r.To)+"m:"+(cab?" "+cab:"")].concat(alts).join("; ");
+  if(mins.length)s+="; min de "+mins.join(", ")+".";
+  if(cola)s+=(mins.length?" ":"; ")+cola+";";
+  else if(!/[.;]$/.test(s))s+=";";
+  return s;
+}
+function textoQuicklog(){
+  const por={};ordenadas().forEach(r=>(por[r.Hole_Id]=por[r.Hole_Id]||[]).push(r));
+  return Object.keys(por).map(h=>h+"\n"+por[h].map(lineaQuicklog).join("\n")).join("\n\n");
+}
+const ORD_INT=["VW","W","M","S","VS"];
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+function unir(a){return a.length<=1?(a[0]||""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
+function mts(its){return its.reduce((a,r)=>a+(+r.To-+r.From),0);}
+function descAlt(items){
+  const mapa=new Map();
+  items.forEach(r=>[1,2].forEach(n=>{
+    const a=r["Alter"+n];if(!a)return;
+    const o=mapa.get(a)||{n:0,min:[],sty:[],int:[]};o.n++;
+    (r["Miner_"+n]||"").split(/\+-|\+/).map(x=>x.trim()).filter(Boolean).forEach(x=>o.min.push(x));
+    (r["Style_"+n]||"").split("/").map(x=>x.trim()).filter(Boolean).forEach(x=>o.sty.push(x));
+    if(r["Inten_"+n])o.int.push(r["Inten_"+n]);
+    mapa.set(a,o);
+  }));
+  return [...mapa.entries()].sort((x,y)=>y[1].n-x[1].n).map(([a,o])=>{
+    const mn=uniq(o.min),sy=uniq(o.sty),it=uniq(o.int).sort((x,y)=>ORD_INT.indexOf(x)-ORD_INT.indexOf(y));
+    return a+(mn.length?"("+mn.join("+-")+")":"")+(sy.length?" en "+sy.join("/"):"")+(it.length?", int "+(it.length>1?it[0]+"–"+it[it.length-1]:it[0]):"");
+  });
+}
+function descMin(items){
+  const mapa=new Map();
+  items.forEach(r=>["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{
+    const m=r[g+"_Min"+i];if(!m)return;
+    const st=(r[g+"_Style"+i]||"").toLowerCase(),key=m.toLowerCase()+"|"+st;
+    const o=mapa.get(key)||{m,st,g,v:[]};
+    const e=r[g+"_Est"+i];if(e!==""&&!isNaN(+e))o.v.push(+e);
+    mapa.set(key,o);
+  })));
+  const arr=[...mapa.values()].map(o=>{
+    let est="",med=-1;
+    if(o.v.length){
+      const mx=Math.max(...o.v),mn=Math.min(...o.v);med=o.v.reduce((a,b)=>a+b,0)/o.v.length;
+      if(mx===0)est="(tr)";
+      else if(mx===mn)est="("+mx+"%)";
+      else est="(~"+(med>=10?Math.round(med):Math.round(med*10)/10)+"%)";
+    }
+    return{g:o.g,med,txt:o.m+(o.st?" "+o.st:"")+est};
+  });
+  arr.sort((x,y)=>(x.g===y.g?0:(x.g==="P"?-1:1))||y.med-x.med);
+  return arr.map(x=>x.txt);
+}
+function segmentar(items,tmin){
+  const sig=r=>[r.Alter1,r.Alter2].filter(Boolean).sort().join("+")||"sin";
+  const segs=[];
+  items.forEach(r=>{const s=sig(r),u=segs[segs.length-1];if(u&&u.sig===s)u.items.push(r);else segs.push({sig:s,items:[r]});});
+  while(segs.length>1){
+    let k=-1,best=Infinity;
+    segs.forEach((s,i)=>{const mm=mts(s.items);if(mm<tmin&&mm<best){best=mm;k=i;}});
+    if(k<0)break;
+    const a=Math.min(k,k>0?k-1:k+1);
+    segs.splice(a,2,{sig:segs[a].sig,items:segs[a].items.concat(segs[a+1].items)});
+  }
+  for(let i=segs.length-1;i>0;i--)if(segs[i].sig===segs[i-1].sig){segs[i-1].items=segs[i-1].items.concat(segs[i].items);segs.splice(i,1);}
+  return segs;
+}
+function descSeg(items){
+  const lit=items[0].Lithology||"litología sin definir";
+  const tx=uniq(items.map(r=>r.Texture).filter(Boolean)),zn=uniq(items.map(r=>r.Zona).filter(Boolean));
+  const alts=descAlt(items),mins=descMin(items);
+  let s=lit+(tx.length?", txt "+tx.join("/"):"");
+  s+=alts.length?", con alt "+unir(alts):", sin alteración registrada";
+  s+=mins.length?" y min de "+mins.join(", "):", sin mineralización registrada";
+  if(zn.length>1)s+=" (zona "+zn.join("/")+")";
+  return s;
+}
+function resumenHoyo(hole,tmin){
+  const R=ordenadas().filter(r=>r.Hole_Id===hole);if(!R.length)return "";
+  const lk=r=>(r.Lithology||"").toLowerCase();
+  const runs=[];
+  R.forEach(r=>{const u=runs[runs.length-1];if(u&&lk(u.items[0])===lk(r))u.items.push(r);else runs.push({items:[r]});});
+  const inc=runs.map((u,i)=>{const a=runs[i-1],b=runs[i+1];
+    return !!(a&&b&&lk(a.items[0])===lk(b.items[0])&&lk(u.items[0])!==lk(a.items[0])&&mts(u.items)<Math.min(mts(a.items),mts(b.items)));});
+  const bloques=[];
+  runs.forEach((u,i)=>{
+    if(inc[i]){if(bloques.length)bloques[bloques.length-1].inc.push(u.items);return;}
+    const b=bloques[bloques.length-1];
+    if(b&&lk(b.items[0])===lk(u.items[0]))b.items=b.items.concat(u.items);else bloques.push({items:u.items.slice(),inc:[]});
+  });
+  const rng=its=>[fnum(Math.min(...its.map(r=>+r.From))),fnum(Math.max(...its.map(r=>+r.To)))];
+  const partes=[];
+  bloques.forEach(b=>{
+    segmentar(b.items,tmin).forEach(sg=>{const [f,t]=rng(sg.items);partes.push({f,t,txt:descSeg(sg.items)});});
+    b.inc.forEach(its=>{const [f,t]=rng(its);partes.push({ad:true,f,t,txt:descSeg(its)});});
+  });
+  return partes.map((p,i)=>{
+    if(p.ad)return "adicionalmente se tiene "+p.txt+" entre los "+p.f+" y "+p.t+" m";
+    return (i===0?"El sondaje "+hole+" ":"")+"desde los "+p.f+" m hasta los "+p.t+" m se trata de "+p.txt;
+  }).join("; ")+".";
+}
+function tminActual(){const v=num($("tmin").value);return isNaN(v)||v<0?10:v;}
+function resumenTodos(tmin){
+  const hs=uniq(ordenadas().map(r=>r.Hole_Id));
+  return hs.map(h=>resumenHoyo(h,tmin)).join("\n\n");
+}
+function copiarTexto(txt){
+  if(!txt){toast("No hay texto",true);return;}
+  const fb=()=>{const x=document.createElement("textarea");x.value=txt;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copiado");}catch(e){toast("No se pudo copiar",true);}x.remove();};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>toast("Copiado"),fb);else fb();
+}
+function bajarTexto(txt,nombre){
+  if(!txt){toast("No hay texto",true);return;}
+  bajarBlob(new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"}),nombre+"_"+fechaISO()+".txt");
+}
+
+/* ---------- ZIP (sin compresión, sin librerías) ---------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  const enc=new TextEncoder(),chunks=[],cen=[];let off=0;
+  const d=new Date();
+  const dt=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+  const dd=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  files.forEach(f=>{
+    const nm=enc.encode(f.name),crc=crc32(f.data),sz=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,sz,true);h.setUint32(22,sz,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    chunks.push(h.buffer,nm,f.data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,sz,true);c.setUint32(24,sz,true);
+    c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,nm);
+    off+=30+nm.length+sz;
+  });
+  let cs=0;cen.forEach(b=>cs+=b.byteLength);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob(chunks.concat(cen,[e.buffer]),{type:"application/zip"});
+}
+const mtxt=m=>/^[\d.,\s\-–]+$/.test(m)?m+"m":m;
+async function rotular(blob,lineas){
+  const bmp=await createImageBitmap(blob);
+  const c=document.createElement("canvas");c.width=bmp.width;c.height=bmp.height;
+  const x=c.getContext("2d");x.drawImage(bmp,0,0);
+  const fs=Math.max(18,Math.round(c.width*0.024)),pad=Math.round(fs*0.5),h=Math.round(lineas.length*fs*1.3+pad*2);
+  x.fillStyle="rgba(0,0,0,0.65)";x.fillRect(0,c.height-h,c.width,h);
+  x.fillStyle="#fff";x.textBaseline="top";x.font="bold "+fs+"px sans-serif";
+  lineas.forEach((l,i)=>x.fillText(l,pad,c.height-h+pad+i*fs*1.3,c.width-2*pad));
+  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("blob")),"image/jpeg",0.85));
+}
+async function exportarZip(){
+  if(sinDatos())return;
+  toast("Armando paquete…");
+  try{
+    const enc=new TextEncoder(),files=[],rot=$("rot").checked;
+    TABLAS.forEach(t=>files.push({name:t.id+".csv",data:enc.encode("\ufeff"+csv(t))}));
+    files.push({name:"Log_geologico_tablas.xlsx",data:new Uint8Array(await makeXlsx(hojas()).arrayBuffer())});
+    files.push({name:"Quicklog_texto.txt",data:enc.encode("\ufeff"+textoQuicklog())});
+    files.push({name:"Resumen_sondaje_borrador.txt",data:enc.encode("\ufeff"+resumenTodos(tminActual()))});
+    const idx=[["Hole_Id","From","To","Archivo","Metraje","Comentario"]];
+    if(db){
+      const all=await todasFotos(),por={};
+      all.forEach(f=>(por[f.rid]=por[f.rid]||[]).push(f));
+      let k=0;
+      for(const r of ordenadas()){
+        const fs=(por[r.id]||[]).sort((a,b)=>a.t-b.t);
+        for(let n=0;n<fs.length;n++){
+          const f=fs[n];
+          const nombre="fotos/"+r.Hole_Id.replace(/[^\w.\-]+/g,"_")+"_"+r.From+"-"+r.To+"_"+String(n+1).padStart(2,"0")+".jpg";
+          let blob=f.blob;
+          if(rot){
+            try{
+              const m = f.m ? f.m + "m" : r.From + "-" + r.To + "m";
+              const com = f.c ? '"' + f.c + '"' : "";
+              const l1 = [r.Hole_Id, m, com].filter(Boolean).join(", ");
+              blob = await rotular(blob, [l1]);
+            }catch(e){blob=f.blob;}
+          }
+          files.push({name:nombre,data:new Uint8Array(await blob.arrayBuffer())});
+          idx.push([r.Hole_Id,r.From,r.To,nombre,f.m||"",f.c||""]);
+          k++;if(k%10===0)toast("Procesando fotos… "+k);
+        }
+      }
+    }
+    if(idx.length>1)files.push({name:"Fotos.csv",data:enc.encode("\ufeff"+idx.map(r=>r.map(esc).join(",")).join("\n"))});
+    bajarBlob(makeZip(files),"quicklog_"+fechaISO()+".zip");
+    lsSet("ql_last_export",String(Date.now()));checkBackup();
+    toast("Paquete listo: "+(idx.length-1)+" fotos + "+TABLAS.length+" tablas (revisa Descargas)");
+  }catch(e){toast("No se pudo armar el ZIP: "+e.message,true);}
+}
+
+/* ---------- Excel (.xlsx) sin librerías ---------- */
+const XNS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+const xmlEsc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+function colL(n){let s="";n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;}
+const NOTNUM=/^(Hole_Id|Geologo|Fecha|Comments|Observations|Logged_by|Check_by|Date_)/;
+function hojaXml(cols,rows){
+  let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet '+XNS+'><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>';
+  x+='<row r="1">'+cols.map((c,i)=>'<c r="'+colL(i)+'1" t="inlineStr" s="1"><is><t>'+xmlEsc(c)+'</t></is></c>').join("")+'</row>';
+  rows.forEach((r,ri)=>{
+    let c="";
+    r.forEach((v,i)=>{
+      v=v==null?"":String(v);if(v==="")return;
+      const ref=colL(i)+(ri+2);
+      if(!NOTNUM.test(cols[i])&&/^-?\d+(\.\d+)?$/.test(v))c+='<c r="'+ref+'"><v>'+v+'</v></c>';
+      else c+='<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+    });
+    x+='<row r="'+(ri+2)+'">'+c+'</row>';
+  });
+  return x+'</sheetData></worksheet>';
+}
+function makeXlsx(hs){
+  const enc=new TextEncoder(),F=(n,t)=>({name:n,data:enc.encode(t)}),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const files=[];
+  files.push(F("[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+hs.map((h,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join("")+'</Types>'));
+  files.push(F("_rels/.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'));
+  files.push(F("xl/workbook.xml",H+'<workbook '+XNS+' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+hs.map((h,i)=>'<sheet name="'+xmlEsc(h.name.slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join("")+'</sheets></workbook>'));
+  files.push(F("xl/_rels/workbook.xml.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+hs.map((h,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join("")+'<Relationship Id="rId'+(hs.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'));
+  files.push(F("xl/styles.xml",H+'<styleSheet '+XNS+'><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'));
+  hs.forEach((h,i)=>files.push(F("xl/worksheets/sheet"+(i+1)+".xml",hojaXml(h.cols,h.rows))));
+  return new Blob([makeZip(files)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function hojas(){return TABLAS.map(t=>({name:t.id,cols:t.cols,rows:datos(t)}));}
+function exportarXlsx(){
+  if(sinDatos())return;
+  bajarBlob(makeXlsx(hojas()),"log_geologico_"+fechaISO()+".xlsx");
+  lsSet("ql_last_export",String(Date.now()));checkBackup();
+  toast("Excel listo: una hoja por tabla (revisa Descargas)");
+}
+
+/* ---------- importar respaldo ---------- */
+function parseCSV(txt){
+  const out=[];let r=[],c="",q=false;
+  for(let i=0;i<txt.length;i++){
+    const ch=txt[i];
+    if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++;}else q=false;}else c+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===","){r.push(c);c="";}
+    else if(ch==="\n"){r.push(c);out.push(r);r=[];c="";}
+    else if(ch!=="\r")c+=ch;
+  }
+  if(c!==""||r.length){r.push(c);out.push(r);}
+  return out;
+}
+function importar(txt){
+  const rows=parseCSV(txt.replace(/^\ufeff/,""));
+  if(rows.length<2){toast("CSV vacío",true);return;}
+  const head=rows[0].map(x=>x.trim()),has=n=>head.indexOf(n)>=0;
+  const get=(r,c)=>{const i=head.indexOf(c);return i>=0?(r[i]||"").trim():"";};
+  const filasCsv=rows.slice(1).filter(r=>r.some(x=>x.trim()!==""));
+  if(has("Hole_Id")&&has("From")&&has("Lithology")){
+    const cols=["Hole_Id","Geologo","Fecha"].concat(FIELDS);
+    const nuevos=filasCsv.map(r=>{const o={id:uid(),nf:0};cols.forEach(c=>{o[c]=get(r,c);});o.Zona=migZona(o.Zona);return o;});
+    if(filas.length&&confirm("¿Reemplazar los datos actuales? (Cancelar = agregar al final). Las fotos no viajan en el CSV."))filas=nuevos;else filas=filas.concat(nuevos);
+    save();render();ajustarFrom();toast(nuevos.length+" intervalos importados (sin fotos)");
+  }else if(has("Hole_Id")&&has("Recovery")&&has("RQD")){
+    const nuevos=filasCsv.map(r=>({id:uid(),Hole_Id:get(r,"Hole_Id"),Geologo:$("geo").value.trim(),Fecha:$("fecha").value.trim(),From:get(r,"From"),To:get(r,"To"),Recovery:get(r,"Recovery"),RQD:get(r,"RQD")}));
+    if(runs.length&&confirm("¿Reemplazar las corridas actuales? (Cancelar = agregar al final)"))runs=nuevos;else runs=runs.concat(nuevos);
+    saveRuns();renderRuns();ajustarFromRun();toast(nuevos.length+" corridas importadas");
+  }else if(has("Hole_Id")&&has("UTM_E")){
+    let n=0;filasCsv.forEach(r=>{const h=get(r,"Hole_Id");if(!h)return;const o={};COLLAR_F.forEach(([k])=>{o[k]=get(r,k);});collars[h]=o;n++;});
+    saveCollars();cargarCollar();toast(n+" sondaje(s) importados");
+  }else toast("Usa un CSV 'Quicklog completo', 'Recovery_RQD' o 'Collar'",true);
+}
+
+/* ---------- control de calidad ---------- */
+function controlCalidad(){
+  const unk=new Map(),fix=new Map(),L=[];
+  filas.forEach(r=>CAMPOS_LIB.forEach(([k,g,fb])=>{
+    const v=r[k];if(!v)return;
+    const c=canon(g,v,fb);
+    if(!c.ok){const key=etq(k)+' "'+v+'"';const o=unk.get(key)||{n:0,g,v};o.n++;unk.set(key,o);}
+    else if(c.v!==v){const key=v+" → "+c.v;fix.set(key,(fix.get(key)||0)+1);}
+  }));
+  if(unk.size){L.push("Códigos fuera de tu librería:");unk.forEach((o,k)=>{const sg=cercanos(o.g,o.v);L.push("  • "+k+" ×"+o.n+(sg.length?"  (¿"+sg.join(", ")+"?)":""));});}
+  if(fix.size){L.push("Mayúsculas/minúsculas por corregir (usa «Normalizar guardados»):");fix.forEach((n,k)=>L.push("  • "+k+" ×"+n));}
+  const est=filas.filter(r=>EST.some(k=>r[k]!==""&&(isNaN(+r[k])||+r[k]<0||+r[k]>100))).length;
+  if(est)L.push("Estimaciones que no son número 0–100: "+est+" intervalo(s)");
+  const por={};ordenadas().forEach(r=>(por[r.Hole_Id]=por[r.Hole_Id]||[]).push(r));
+  Object.keys(por).forEach(h=>{let prev=null;por[h].forEach(r=>{
+    if(prev!==null){const d=+r.From-prev;
+      if(d>1e-6)L.push("Hueco en "+h+": "+d.toFixed(2)+" m antes de "+r.From);
+      else if(d<-1e-6)L.push("Solape en "+h+": "+(-d).toFixed(2)+" m en "+r.From);}
+    prev=+r.To;});});
+  const prr={};ordenadasRuns().forEach(r=>(prr[r.Hole_Id]=prr[r.Hole_Id]||[]).push(r));
+  Object.keys(prr).forEach(h=>{let prev=null;prr[h].forEach(r=>{
+    if(prev!==null){const d=+r.From-prev;
+      if(d>1e-6)L.push("Corridas "+h+": hueco de "+d.toFixed(2)+" m antes de "+r.From);
+      else if(d<-1e-6)L.push("Corridas "+h+": solape de "+(-d).toFixed(2)+" m en "+r.From);}
+    prev=+r.To;});});
+  Object.keys(collars).forEach(h=>{
+    const td=num(collars[h].TD),mx=maxTo(h);
+    if(!isNaN(td)&&mx!==null&&Math.abs(td-mx)>0.05)L.push("TD de "+h+": collar dice "+td+" m y el log llega a "+mx.toFixed(2)+" m");
+  });
+  const q=$("qc");q.style.display="block";
+  q.textContent=L.length?L.join("\n"):"✓ Todos los códigos están en tu librería y los intervalos son continuos.";
+}
+function normalizarGuardados(){
+  let n=0;
+  filas.forEach(r=>{
+    const v={};FIELDS.forEach(k=>v[k]=r[k]||"");
+    const o=normalizarVals(v).vals;
+    FIELDS.forEach(k=>{if(o[k]!==v[k]){r[k]=o[k];n++;}});
+  });
+  save();render();
+  toast(n?n+" valor(es) corregidos":"Todo ya estaba normalizado");
+  if($("qc").style.display==="block")controlCalidad();
+}
+const EXTRA_G=[["LITH","Litología"],["TEXT","Textura"],["ALT","Alteración"],["ASTYLE","Estilo de alteración"],["AMIN","Minerales de alteración"],["MIN","Minerales"],["MSTYLE","Estilo de mineralización"]];
+(function(){
+  const c=$("extras");
+  EXTRA_G.forEach(([g,n])=>{
+    const l=document.createElement("label");l.textContent=n+" (separa con coma)";l.style.marginTop="8px";
+    const t=document.createElement("textarea");t.rows=1;t.id="x_"+g;t.value=(extra[g]||[]).join(", ");t.setAttribute("autocapitalize","none");
+    c.appendChild(l);c.appendChild(t);
+  });
+})();
+
+/* ---------- eventos ---------- */
+$("bext").onclick=()=>{
+  const o={};EXTRA_G.forEach(([g])=>{o[g]=$("x_"+g).value.split(",").map(x=>x.trim()).filter(Boolean);});
+  extra=o;IDX={};lsSet("ql_extra",JSON.stringify(o));toast("Códigos propios guardados");revisarForm();
+};
+$("qcb").onclick=controlCalidad;
+$("nrm").onclick=normalizarGuardados;
+$("grupos").addEventListener("change",e=>{
+  const k=(e.target.id||"").slice(2),row=CAMPOS_LIB.find(x=>x[0]===k);
+  if(e.target.tagName==="INPUT"){
+    if(row)e.target.value=canon(row[1],e.target.value,row[2]).v;
+    else if(k==="Color")e.target.value=e.target.value.toLowerCase();
+    else if(EST.indexOf(k)>=0){let x=e.target.value.replace("%","").replace(",",".").trim();e.target.value=/^(tr|traza|trazas)$/i.test(x)?"0":x;}
+  }
+  revelarMinerales();revisarForm();
+});
+$("grupos").addEventListener("input",vistaPrevia);
+$("f_Observations").addEventListener("input",vistaPrevia);
+$("grupos").addEventListener("keydown",e=>{
+  if(e.key!=="Enter"||e.target.tagName==="TEXTAREA"||e.target.tagName==="BUTTON")return;
+  e.preventDefault();
+  const lista=[...document.querySelectorAll("#grupos input,#grupos select,#f_Observations")].filter(x=>x.offsetParent!==null);
+  const i=lista.indexOf(e.target);
+  if(i>=0&&i<lista.length-1){const n=lista[i+1];n.focus();if(n.select){try{n.select();}catch(_){}}}
+});
+$("f_Observations").addEventListener("change",revisarForm);
+$("btxt").onclick=()=>{if(!filas.length){toast("No hay datos",true);return;}$("txtq").value=textoQuicklog();};
+$("bres").onclick=()=>{if(!filas.length){toast("No hay datos",true);return;}lsSet("ql_tmin",String(tminActual()));$("txtr").value=resumenTodos(tminActual());};
+$("ctxtq").onclick=()=>{if(!$("txtq").value&&filas.length)$("txtq").value=textoQuicklog();copiarTexto($("txtq").value);};
+$("dtxtq").onclick=()=>{if(!$("txtq").value&&filas.length)$("txtq").value=textoQuicklog();bajarTexto($("txtq").value,"quicklog_texto");};
+$("ctxtr").onclick=()=>{if(!$("txtr").value&&filas.length)$("txtr").value=resumenTodos(tminActual());copiarTexto($("txtr").value);};
+$("dtxtr").onclick=()=>{if(!$("txtr").value&&filas.length)$("txtr").value=resumenTodos(tminActual());bajarTexto($("txtr").value,"resumen_sondaje_borrador");};
+$("calf").onchange=()=>{lsSet("ql_calf",$("calf").value);toast($("calf").value==="a"?"Fotos en calidad alta (si se pone lenta, vuelve a Normal)":"Fotos en calidad normal");};
+$("add").onclick=agregar;
+$("canc").onclick=cancelarEdicion;
+$("expall").onclick=exportarTodo;
+$("zip").onclick=exportarZip;
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importar(r.result);r.readAsText(f,"utf-8");e.target.value="";};
+$("undo").onclick=async()=>{if(!filas.length)return;const f=filas[filas.length-1];if(!confirm("¿Borrar el último intervalo"+(f.nf?" y sus fotos":"")+"?"))return;await borrarFotosDe(f.id);filas.pop();save();render();ajustarFrom();};
+$("clr").onclick=async()=>{if(!filas.length)return;if(!confirm("¿Borrar TODOS los datos y TODAS las fotos? Exporta antes el ZIP."))return;filas=[];save();if(db){try{await limpiarFotos();}catch(e){}}render();ajustarFrom();};
+$("box").onclick=()=>{lsSet("ql_ox2",$("ox").value);toast("Lista guardada");};
+["hole","geo"].forEach(id=>$(id).addEventListener("change",()=>{lsSet("ql_ctx",JSON.stringify({h:$("hole").value.trim(),g:$("geo").value.trim()}));if(id==="hole"){if(!editId)ajustarFrom();cargarCollar();ajustarFromRun();}}));
+
+$("bcam").onclick=()=>{fotoTarget=null;$("cam").click();};
+$("bgal").onclick=()=>{fotoTarget=null;$("gal").click();};
+$("mcam").onclick=()=>$("cam").click();
+$("mgal").onclick=()=>$("gal").click();
+$("cam").onchange=e=>{procesarArchivos(e.target.files);e.target.value="";};
+$("gal").onchange=e=>{procesarArchivos(e.target.files);e.target.value="";};
+$("mcerrar").onclick=cerrarVisor;
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")cerrarVisor();});
+
+["grupos","f_Observations"].forEach(id=>{const e=$(id);e.addEventListener("input",progBorrador);e.addEventListener("change",progBorrador);});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")guardarBorrador();});
+window.addEventListener("pagehide",guardarBorrador);
+window.addEventListener("beforeunload",e=>{
+  if(hayBorrador()){guardarBorrador();e.preventDefault();e.returnValue="Tienes datos sin agregar. ¿Seguro que quieres salir?";return e.returnValue;}
+});
+
+/* ---------- recuperación y RQD (por corrida) ---------- */
+let editRun=null;
+function saveRuns(){lsSet("ql_runs",JSON.stringify(runs));}
+function ordenadasRuns(){return runs.slice().sort((a,b)=>a.Hole_Id.localeCompare(b.Hole_Id)||(+a.From)-(+b.From));}
+function runCalc(){const d=num($("r_From").value),h=num($("r_To").value),rec=num($("r_Rec").value),rqd=num($("r_RQD").value);return{d,h,rec,rqd,tramo:h-d};}
+function runPrev(){
+  const c=runCalc();
+  if([c.d,c.h,c.rec,c.rqd].some(isNaN)||c.tramo<=0){$("rprev").textContent="";return;}
+  const p=c.rqd/c.tramo*100;
+  $("rprev").textContent="Interval "+c.tramo.toFixed(2)+" m · Rec "+(c.rec/c.tramo*100).toFixed(1)+"% · RQD "+p.toFixed(1)+"% ("+claseRQD(p)+")";
+}
+function maxToRun(h){const a=runs.filter(r=>r.Hole_Id===h).map(r=>+r.To);return a.length?Math.max(...a):null;}
+function ajustarFromRun(){
+  if(editRun||$("r_To").value.trim()||$("r_Rec").value.trim()||$("r_RQD").value.trim())return;
+  const t=maxToRun($("hole").value.trim());
+  $("r_From").value=t===null?"":t.toFixed(2);runPrev();
+}
+function agregarRun(){
+  const hole=$("hole").value.trim();
+  if(!hole){toast("Falta el Hole_Id",true);return;}
+  const c=runCalc();
+  if([c.d,c.h,c.rec,c.rqd].some(isNaN)){toast("From, To, Recovery y RQD deben ser números",true);return;}
+  if(c.tramo<=0){toast("To debe ser mayor que From",true);return;}
+  if(c.rec<0||c.rqd<0){toast("No pueden ser negativos",true);return;}
+  if(c.rqd>c.rec+1e-9){toast("RQD no puede ser mayor que la recuperación",true);return;}
+  if(c.rec>c.tramo+0.05&&!confirm("La recuperación supera el tramo (>100%). ¿Posible error de taco? ¿Agregar igual?"))return;
+  const old=editRun?runs.find(r=>r.id===editRun):null;
+  if(!old){const pt=maxToRun(hole);if(pt!==null&&Math.abs(pt-c.d)>1e-6&&!confirm("El From ("+c.d.toFixed(2)+") no coincide con el To anterior ("+pt.toFixed(2)+"). ¿Agregar igual?"))return;}
+  const rec={id:old?old.id:uid(),Hole_Id:hole,Geologo:$("geo").value.trim(),Fecha:$("fecha").value.trim(),From:c.d.toFixed(2),To:c.h.toFixed(2),Recovery:c.rec.toFixed(2),RQD:c.rqd.toFixed(2)};
+  if(old)runs.splice(runs.indexOf(old),1,rec);else runs.push(rec);
+  saveRuns();editRun=null;$("radd").textContent="Agregar corrida";$("rcanc").style.display="none";
+  ["r_To","r_Rec","r_RQD"].forEach(i=>$(i).value="");
+  const p=c.rqd/c.tramo*100;
+  ajustarFromRun();renderRuns();$("rprev").textContent="";$("r_To").focus();
+  checkBackup();toast(hole+" "+rec.From+"–"+rec.To+" m · RQD "+p.toFixed(1)+"% ("+claseRQD(p)+")");
+}
+function cancelarRun(){editRun=null;$("radd").textContent="Agregar corrida";$("rcanc").style.display="none";["r_To","r_Rec","r_RQD"].forEach(i=>$(i).value="");ajustarFromRun();}
+function editarRun(id){
+  const r=runs.find(x=>x.id===id);if(!r)return;
+  editRun=id;$("hole").value=r.Hole_Id;
+  $("r_From").value=r.From;$("r_To").value=r.To;$("r_Rec").value=r.Recovery;$("r_RQD").value=r.RQD;
+  $("radd").textContent="Guardar cambios";$("rcanc").style.display="block";runPrev();
+  $("r_From").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderRuns(){
+  const tb=$("rtb");tb.innerHTML="";
+  const o=ordenadasRuns().reverse();
+  o.forEach(r=>{
+    const t=+r.To-+r.From,p=+r.RQD/t*100,tr=document.createElement("tr");
+    const cel=(v,c)=>{const td=document.createElement("td");td.textContent=v;if(c)td.className=c;tr.appendChild(td);};
+    cel(r.Hole_Id,"n");cel(r.From+"–"+r.To,"n");cel(r.Recovery);cel(r.RQD);cel((+r.Recovery/t*100).toFixed(1));cel(p.toFixed(1));cel(claseRQD(p));
+    const td=document.createElement("td");td.className="a";
+    const e=document.createElement("button");e.textContent="✎";e.onclick=()=>editarRun(r.id);
+    const x=document.createElement("button");x.textContent="✕";x.style.color="var(--er)";
+    x.onclick=()=>{if(confirm("¿Borrar esta corrida?")){runs=runs.filter(z=>z.id!==r.id);saveRuns();renderRuns();ajustarFromRun();}};
+    td.appendChild(e);td.appendChild(x);tr.appendChild(td);tb.appendChild(tr);
+  });
+  $("rcnt").textContent=runs.length+" corridas (la más reciente arriba)";
+}
+
+/* ---------- datos del sondaje (collar) ---------- */
+function saveCollars(){lsSet("ql_collars",JSON.stringify(collars));}
+(function(){
+  const c=$("collarForm");
+  COLLAR_F.forEach(([k,lab])=>{
+    const d=document.createElement("div");
+    const l=document.createElement("label");l.textContent=lab;
+    const i=document.createElement("input");i.id="c_"+k;i.setAttribute("autocomplete","off");
+    if(/^(UTM_|Elevation|TD|Azimuth|Dip|PQ_m|HQ_m|NQ_m)/.test(k))i.setAttribute("inputmode","decimal");
+    d.appendChild(l);d.appendChild(i);c.appendChild(d);
+  });
+})();
+function cargarCollar(){
+  const h=$("hole").value.trim(),c=collars[h]||{};
+  COLLAR_F.forEach(([k])=>$("c_"+k).value=c[k]||"");
+  $("chole").textContent=h?"Sondaje "+h:"Datos del sondaje (escribe el Hole_Id arriba)";
+  const mx=h?maxTo(h):null;
+  $("ctd").textContent=mx!==null?"Log hasta "+mx.toFixed(2)+" m.":"";
+}
+function guardarCollar(){
+  const h=$("hole").value.trim();
+  if(!h){toast("Escribe primero el Hole_Id",true);return;}
+  const o={};let any=false;
+  COLLAR_F.forEach(([k])=>{o[k]=$("c_"+k).value.trim();if(o[k])any=true;});
+  if(any)collars[h]=o;else delete collars[h];
+  saveCollars();
+}
+
+/* ---------- pestañas ---------- */
+function irTab(n){
+  if(!document.getElementById("tab_"+n))n="log";
+  document.querySelectorAll(".tab").forEach(d=>d.classList.toggle("on",d.id==="tab_"+n));
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));
+  lsSet("ql_tab",n);
+  if(n==="collar")cargarCollar();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>irTab(b.dataset.tab));
+$("collarForm").addEventListener("input",guardarCollar);
+["r_From","r_To","r_Rec","r_RQD"].forEach((id,i,a)=>{
+  $(id).addEventListener("input",runPrev);
+  $(id).addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();if(i<a.length-1){$(a[i+1]).focus();$(a[i+1]).select();}else agregarRun();});
+});
+$("radd").onclick=agregarRun;
+$("rcanc").onclick=cancelarRun;
+$("xlsx").onclick=exportarXlsx;
+$("merge").onchange=()=>lsSet("ql_merge",$("merge").checked?"1":"0");
+
+/* ---------- inicio ---------- */
+try{filas=JSON.parse(lsGet("ql_filas","[]"));}catch(e){filas=[];}
+try{runs=JSON.parse(lsGet("ql_runs","[]"));}catch(e){runs=[];}
+try{structures=JSON.parse(lsGet("ql_structures","[]"));}catch(e){structures=[];}
+try{veinlets=JSON.parse(lsGet("ql_veinlets","[]"));}catch(e){veinlets=[];}
+try{collars=JSON.parse(lsGet("ql_collars","{}"));}catch(e){collars={};}
+filas.forEach(f=>{if(!f.id)f.id=uid();if(f.nf==null)f.nf=0;FIELDS.forEach(k=>{if(f[k]==null)f[k]="";});f.Zona=migZona(f.Zona);});
+save();
+try{const c=JSON.parse(lsGet("ql_ctx","{}"));$("hole").value=c.h||"";$("geo").value=c.g||"";}catch(e){}
+if(!$("hole").value&&filas.length){$("hole").value=filas[filas.length-1].Hole_Id;$("geo").value=filas[filas.length-1].Geologo;}
+if(filas.length)$("f_Zona").value=filas[filas.length-1].Zona||"";
+$("fecha").value=hoy();
+$("ox").value=lsGet("ql_ox2",OX_DEF);
+$("calf").value=lsGet("ql_calf","n");
+$("tmin").value=lsGet("ql_tmin","10");
+/* ---------- PWA: instalar y funcionar sin internet ---------- */
+var estBase="";
+let instEv=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("inst").style.display="inline-block";});
+window.addEventListener("appinstalled",()=>{$("inst").style.display="none";toast("App instalada");});
+$("inst").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice;}catch(e){}instEv=null;$("inst").style.display="none";};
+async function usoApp(){
+  let uso="";
+  try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();uso=" · Usado: "+((e.usage||0)/1048576).toFixed(1)+" MB";}}catch(e){}
+  $("estado").textContent=(estBase+uso).replace(/^ · /,"");
+}
+const VERSION="v7.1 · Geologist_in_problems";
+async function estadoApp(){
+  const partes=["Versión "+VERSION];
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    const habia=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{if(habia)toast("Hay una versión nueva. Cierra la app por completo y ábrela otra vez.");});
+    try{await navigator.serviceWorker.register("./sw.js");await navigator.serviceWorker.ready;partes.push("✓ Listo para usar sin internet");}
+    catch(e){partes.push("Modo sin internet no disponible");}
+  }
+  try{if(navigator.storage&&navigator.storage.persisted){const p=await navigator.storage.persisted();partes.push(p?"✓ Almacenamiento protegido":"Almacenamiento no protegido (instala la app)");}}catch(e){}
+  estBase=partes.join(" · ");usoApp();
+}
+estadoApp();
+
+limpiar();restaurarBorrador();render();renderStrc();renderVein();
+cargarCollar();renderRuns();ajustarFromRun();
+$("merge").checked=lsGet("ql_merge","0")==="1";
+irTab(lsGet("ql_tab","log"));
+openDB().then(async()=>{
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+  try{
+    const fs=await fotosDe(BORRADOR);
+    fs.forEach(f=>pend.push({id:f.id,t:f.t,blob:f.blob,url:URL.createObjectURL(f.blob),m:f.m||"",c:f.c||""}));
+    if(fs.length){renderThumbs();toast(fs.length+" foto(s) del borrador recuperadas");}
+  }catch(e){}
+}).catch(()=>{toast("Las fotos no están disponibles en este modo de apertura del archivo",true);});
+</script>
+</body>
+</html>
