@@ -1,6 +1,5 @@
 // Quicklog DDH - service worker
-// Para publicar una versión nueva, cambia el número de CACHE.
-const CACHE = "quicklog-v9"; // <--- CAMBIADO A v8
+const CACHE = "quicklog-v11"; // <--- CAMBIADO A v11
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", e => {
@@ -15,7 +14,6 @@ self.addEventListener("activate", e => {
   );
 });
 
-// Cache first: responde con lo guardado (rápido y sin señal) y, si hay internet, lo actualiza en segundo plano.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);

@@ -66,6 +66,11 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);padding:8px;border-
 .badge-alert{background:var(--er);color:#fff;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:bold;margin-left:6px;vertical-align:middle}
 footer{text-align:center;padding:24px 12px 40px;color:var(--mu);font-size:13px;line-height:1.5;border-top:1px solid var(--bd);margin-top:20px}
 footer b{color:var(--tx);font-size:14px}
+.sec-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:10px 12px;padding:12px}
+.sec-box summary{font-size:15px;font-weight:700;color:var(--ac);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.sec-box summary::-webkit-details-marker{display:none}
+.sec-box summary::after{content:"▼";font-size:12px;transition:transform 0.3s}
+.sec-box[open] summary::after{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -85,52 +90,112 @@ footer b{color:var(--tx);font-size:14px}
   </div>
 </div>
 
+<!-- SOLO QUEDAN 4 PESTAÑAS PRINCIPALES -->
 <div class="tabs" id="tabs">
   <button data-tab="log" class="on">Log</button>
   <button data-tab="rqd">RQD</button>
-  <button data-tab="strc">Estructuras</button>
-  <button data-tab="vein">Vetillas</button>
   <button data-tab="collar">Sondaje</button>
   <button data-tab="exp">Exportar <span id="alertaExp" style="display:none" class="badge-alert">!</span></button>
 </div>
 
-<!-- PESTAÑA LOG -->
+<!-- PESTAÑA LOG (CON ESTRUCTURAS Y VETILLAS INTEGRADAS) -->
 <div class="tab on" id="tab_log">
-<div class="card">
-  <div id="grupos"></div>
+  
+  <div class="card">
+    <div id="grupos"></div>
 
-  <div class="gt">Observations <span class="sub">(texto libre: va al final de la línea del quicklog)</span></div>
-  <textarea id="f_Observations" rows="2"></textarea>
+    <div class="gt">Observations <span class="sub">(texto libre: va al final de la línea del quicklog)</span></div>
+    <textarea id="f_Observations" rows="2"></textarea>
 
-  <div class="gt">Fotos del intervalo <span class="sub" id="nfn"></span></div>
-  <div class="bar">
-    <button id="bcam">📷 Tomar foto</button>
-    <button id="bgal">🖼 Galería (varias)</button>
+    <div class="gt">Fotos del intervalo <span class="sub" id="nfn"></span></div>
+    <div class="bar">
+      <button id="bcam">📷 Tomar foto</button>
+      <button id="bgal">🖼 Galería (varias)</button>
+    </div>
+    <div class="th" id="thumbs"></div>
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="gal" accept="image/*" multiple hidden>
+
+    <div id="avisos"></div>
+    <div class="gt">Así saldrá en el texto del quicklog</div>
+    <pre id="vprev" style="min-height:44px"></pre>
+    <button class="p" id="add">Agregar intervalo</button>
+    <button id="canc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
   </div>
-  <div class="th" id="thumbs"></div>
-  <input type="file" id="cam" accept="image/*" capture="environment" hidden>
-  <input type="file" id="gal" accept="image/*" multiple hidden>
 
-  <div id="avisos"></div>
-  <div class="gt">Así saldrá en el texto del quicklog</div>
-  <pre id="vprev" style="min-height:44px"></pre>
-  <button class="p" id="add">Agregar intervalo</button>
-  <button id="canc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
-</div>
+  <div class="card">
+    <div class="sub" id="cnt" style="margin-bottom:6px"></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Hole</th><th>From–To</th><th>Zona</th><th>Lito</th><th>Txt / Color</th><th>Alteración</th><th>Prim. (óxidos)</th><th>Sec. (sulfuros)</th><th>Obs</th><th></th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="bar" style="margin-top:10px">
+      <button id="undo">Borrar último</button>
+      <button id="clr">Borrar todo</button>
+    </div>
+  </div>
 
-<div class="card">
-  <div class="sub" id="cnt" style="margin-bottom:6px"></div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>Hole</th><th>From–To</th><th>Zona</th><th>Lito</th><th>Txt / Color</th><th>Alteración</th><th>Prim. (óxidos)</th><th>Sec. (sulfuros)</th><th>Obs</th><th></th></tr></thead>
-      <tbody id="tb"></tbody>
-    </table>
-  </div>
-  <div class="bar" style="margin-top:10px">
-    <button id="undo">Borrar último</button>
-    <button id="clr">Borrar todo</button>
-  </div>
-</div>
+  <!-- ACORDEÓN ESTRUCTURAS -->
+  <details class="sec-box">
+    <summary>Registro de Estructuras (Metraje, ángulos, cinemática)</summary>
+    <div style="margin-top:12px">
+      <div class="g2">
+        <div><label>From (m)</label><input id="s_From" inputmode="decimal"></div>
+        <div><label>To (m)</label><input id="s_To" inputmode="decimal"></div>
+        <div><label>Alfa (Dip)</label><input id="s_Alpha" inputmode="decimal"></div>
+        <div><label>Veta (Azimut)</label><input id="s_Azimuth" inputmode="decimal"></div>
+        <div><label>Type of Structure (strc)</label><input id="s_Strc" autocapitalize="characters"></div>
+        <div><label>Cinemática (Cx)</label><input id="s_Cx" autocapitalize="characters"></div>
+        <div><label>Rake</label><input id="s_Rake" inputmode="decimal"></div>
+        <div><label>Pitch</label><input id="s_Pitch" inputmode="decimal"></div>
+      </div>
+      <div class="gt">Comments</div>
+      <textarea id="s_Comments" rows="2"></textarea>
+      <button class="p" id="sadd">Agregar estructura</button>
+      <button id="scanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+
+      <div class="sub" id="scnt" style="margin:16px 0 6px"></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Hole</th><th>From–To</th><th>Alfa</th><th>Azimut</th><th>Strc</th><th>Cx</th><th>Rake</th><th>Pitch</th><th>Comentarios</th><th></th></tr></thead>
+          <tbody id="stb"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <!-- ACORDEÓN VETILLAS -->
+  <details class="sec-box">
+    <summary>Conteo de Vetillas (por tramo)</summary>
+    <div style="margin-top:12px">
+      <div class="sub">Registra las vetillas en el intervalo actual. Para múltiples ángulos, sepáralos con coma (ej. 45, 50, 60).</div>
+      <div class="g2" style="margin-top:8px">
+        <div><label>From (m)</label><input id="v_From" inputmode="decimal"></div>
+        <div><label>To (m)</label><input id="v_To" inputmode="decimal"></div>
+        <div><label>Type (tipo)</label><input id="v_Type" autocapitalize="characters"></div>
+        <div><label>Halo</label><input id="v_Halo" autocapitalize="characters"></div>
+        <div><label>Grosor (mm)</label><input id="v_Thickness" inputmode="decimal"></div>
+        <div><label>Cantidad (N°)</label><input id="v_Quantity" inputmode="numeric"></div>
+        <div><label>Ángulos Alfa</label><input id="v_Alpha" placeholder="Ej: 45, 50"></div>
+        <div><label>Ángulos Beta</label><input id="v_Beta" placeholder="Ej: 30, 35"></div>
+      </div>
+      <div class="gt">Comments</div>
+      <textarea id="v_Comments" rows="2"></textarea>
+      <button class="p" id="vadd">Agregar vetillas</button>
+      <button id="vcanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+
+      <div class="sub" id="vcnt" style="margin:16px 0 6px"></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Hole</th><th>From–To</th><th>Type</th><th>Halo</th><th>Grosor</th><th>Cant</th><th>Alfa</th><th>Beta</th><th>Comentarios</th><th></th></tr></thead>
+          <tbody id="vtb"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
 </div>
 
 <!-- PESTAÑA RQD -->
@@ -154,68 +219,6 @@ footer b{color:var(--tx);font-size:14px}
     <table>
       <thead><tr><th>Hole</th><th>From–To</th><th>Rec (m)</th><th>RQD (m)</th><th>% Rec</th><th>% RQD</th><th>Clase</th><th></th></tr></thead>
       <tbody id="rtb"></tbody>
-    </table>
-  </div>
-</div>
-</div>
-
-<!-- PESTAÑA ESTRUCTURAS -->
-<div class="tab" id="tab_strc">
-<div class="card">
-  <div class="gt" style="margin-top:0">Registro de Estructuras</div>
-  <div class="sub">Metraje, ángulos y cinemática.</div>
-  <div class="g2" style="margin-top:8px">
-    <div><label>From (m)</label><input id="s_From" inputmode="decimal"></div>
-    <div><label>To (m)</label><input id="s_To" inputmode="decimal"></div>
-    <div><label>Alfa (Dip)</label><input id="s_Alpha" inputmode="decimal"></div>
-    <div><label>Veta (Azimut)</label><input id="s_Azimuth" inputmode="decimal"></div>
-    <div><label>Type of Structure (strc)</label><input id="s_Strc" autocapitalize="characters"></div>
-    <div><label>Cinemática (Cx)</label><input id="s_Cx" autocapitalize="characters"></div>
-    <div><label>Rake</label><input id="s_Rake" inputmode="decimal"></div>
-    <div><label>Pitch</label><input id="s_Pitch" inputmode="decimal"></div>
-  </div>
-  <div class="gt">Comments</div>
-  <textarea id="s_Comments" rows="2"></textarea>
-  <button class="p" id="sadd">Agregar estructura</button>
-  <button id="scanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
-</div>
-<div class="card">
-  <div class="sub" id="scnt" style="margin-bottom:6px"></div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>Hole</th><th>From–To</th><th>Alfa</th><th>Azimut</th><th>Strc</th><th>Cx</th><th>Rake</th><th>Pitch</th><th>Comentarios</th><th></th></tr></thead>
-      <tbody id="stb"></tbody>
-    </table>
-  </div>
-</div>
-</div>
-
-<!-- PESTAÑA VETILLAS -->
-<div class="tab" id="tab_vein">
-<div class="card">
-  <div class="gt" style="margin-top:0">Conteo de Vetillas (por tramo)</div>
-  <div class="sub">Registra las vetillas en el intervalo actual. Para múltiples ángulos, sepáralos con coma (ej. 45, 50, 60).</div>
-  <div class="g2" style="margin-top:8px">
-    <div><label>From (m)</label><input id="v_From" inputmode="decimal"></div>
-    <div><label>To (m)</label><input id="v_To" inputmode="decimal"></div>
-    <div><label>Type (tipo)</label><input id="v_Type" autocapitalize="characters"></div>
-    <div><label>Halo</label><input id="v_Halo" autocapitalize="characters"></div>
-    <div><label>Grosor (mm)</label><input id="v_Thickness" inputmode="decimal"></div>
-    <div><label>Cantidad (N°)</label><input id="v_Quantity" inputmode="numeric"></div>
-    <div><label>Ángulos Alfa</label><input id="v_Alpha" placeholder="Ej: 45, 50"></div>
-    <div><label>Ángulos Beta</label><input id="v_Beta" placeholder="Ej: 30, 35"></div>
-  </div>
-  <div class="gt">Comments</div>
-  <textarea id="v_Comments" rows="2"></textarea>
-  <button class="p" id="vadd">Agregar vetillas</button>
-  <button id="vcanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
-</div>
-<div class="card">
-  <div class="sub" id="vcnt" style="margin-bottom:6px"></div>
-  <div class="tw">
-    <table>
-      <thead><tr><th>Hole</th><th>From–To</th><th>Type</th><th>Halo</th><th>Grosor</th><th>Cant</th><th>Alfa</th><th>Beta</th><th>Comentarios</th><th></th></tr></thead>
-      <tbody id="vtb"></tbody>
     </table>
   </div>
 </div>
@@ -283,11 +286,12 @@ footer b{color:var(--tx);font-size:14px}
   </details>
 </div>
 </div>
+</div>
 
 <!-- FOOTER CON CRÉDITOS -->
 <footer>
   <div>App configurada y optimizada por <br><b>"Geologist_in_problems"</b> (Renberth Condori)</div>
-  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 7.0 · Funciona 100% offline</div>
+  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 8.0 · Funciona 100% offline</div>
 </footer>
 
 </div>
@@ -1444,7 +1448,7 @@ async function usoApp(){
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();uso=" · Usado: "+((e.usage||0)/1048576).toFixed(1)+" MB";}}catch(e){}
   $("estado").textContent=(estBase+uso).replace(/^ · /,"");
 }
-const VERSION="v7.1 · Geologist_in_problems";
+const VERSION="v8.0 · Geologist_in_problems";
 async function estadoApp(){
   const partes=["Versión "+VERSION];
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
