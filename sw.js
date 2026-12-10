@@ -1,6 +1,6 @@
 // Quicklog DDH - service worker: guarda la app en el celular para usarla sin internet.
 // Para publicar una versión nueva, cambia el número de CACHE.
-const CACHE = "quicklog-v4";
+const CACHE = "quicklog-v5";
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", e => {
