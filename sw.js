@@ -1,6 +1,6 @@
 // Quicklog DDH - service worker
 // Para publicar una versión nueva, cambia el número de CACHE.
-const CACHE = "quicklog-v8"; // <--- CAMBIADO A v8
+const CACHE = "quicklog-v9"; // <--- CAMBIADO A v8
 const ARCHIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png"];
 
 self.addEventListener("install", e => {
