@@ -95,10 +95,10 @@ footer b{color:var(--tx);font-size:14px}
 </div>
 
 <div class="tabs" id="tabs">
-  <button data-tab="log" class="on">Log</button>
-  <button data-tab="rqd">RQD</button>
-  <button data-tab="collar">Sondaje</button>
-  <button data-tab="exp">Exportar <span id="alertaExp" style="display:none" class="badge-alert">!</span></button>
+  <button data-tab="log" class="on" type="button">Log</button>
+  <button data-tab="rqd" type="button">RQD</button>
+  <button data-tab="collar" type="button">Sondaje</button>
+  <button data-tab="exp" type="button">Exportar <span id="alertaExp" style="display:none" class="badge-alert">!</span></button>
 </div>
 
 <div class="tab on" id="tab_log">
@@ -119,7 +119,7 @@ footer b{color:var(--tx);font-size:14px}
       </div>
       <div class="gt">Comments</div>
       <textarea id="s_Comments" rows="1"></textarea>
-      <button id="sadd" style="margin-top:8px;width:100%">+ Añadir estructura al intervalo</button>
+      <button id="sadd" type="button" style="margin-top:8px;width:100%">+ Añadir estructura al intervalo</button>
       <div id="sLista" class="mini-list"></div>
     </details>
 
@@ -137,7 +137,7 @@ footer b{color:var(--tx);font-size:14px}
       </div>
       <div class="gt">Comments</div>
       <textarea id="v_Comments" rows="1"></textarea>
-      <button id="vadd" style="margin-top:8px;width:100%">+ Añadir vetilla al intervalo</button>
+      <button id="vadd" type="button" style="margin-top:8px;width:100%">+ Añadir vetilla al intervalo</button>
       <div id="vLista" class="mini-list"></div>
     </details>
 
@@ -146,18 +146,18 @@ footer b{color:var(--tx);font-size:14px}
 
     <div class="gt">Fotos del intervalo <span class="sub" id="nfn"></span></div>
     <div class="bar">
-      <button id="bcam">📷 Tomar foto</button>
-      <button id="bgal">🖼 Galería (varias)</button>
+      <button id="bcam" type="button">📷 Tomar foto</button>
+      <button id="bgal" type="button">🖼 Galería (varias)</button>
     </div>
     <div class="th" id="thumbs"></div>
-    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="cam" accept="image/*" hidden>
     <input type="file" id="gal" accept="image/*" multiple hidden>
 
     <div id="avisos"></div>
     <div class="gt">Así saldrá en el texto del quicklog</div>
     <pre id="vprev" style="min-height:44px"></pre>
-    <button class="p" id="add">Agregar intervalo completo</button>
-    <button id="canc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+    <button class="p" id="add" type="button">Agregar intervalo completo</button>
+    <button id="canc" type="button" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
   </div>
 
   <div class="card">
@@ -169,8 +169,8 @@ footer b{color:var(--tx);font-size:14px}
       </table>
     </div>
     <div class="bar" style="margin-top:10px">
-      <button id="undo">Borrar último</button>
-      <button id="clr">Borrar todo</button>
+      <button id="undo" type="button">Borrar último</button>
+      <button id="clr" type="button">Borrar todo</button>
     </div>
   </div>
 </div>
@@ -186,8 +186,8 @@ footer b{color:var(--tx);font-size:14px}
     <div><label>RQD (m)</label><input id="r_RQD" inputmode="decimal" enterkeyhint="done"></div>
   </div>
   <pre id="rprev" style="min-height:24px;margin-top:10px"></pre>
-  <button class="p" id="radd">Agregar corrida</button>
-  <button id="rcanc" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
+  <button class="p" id="radd" type="button">Agregar corrida</button>
+  <button id="rcanc" type="button" style="display:none;width:100%;margin-top:8px">Cancelar edición</button>
 </div>
 <div class="card">
   <div class="sub" id="rcnt" style="margin-bottom:6px"></div>
@@ -211,32 +211,32 @@ footer b{color:var(--tx);font-size:14px}
 <div class="tab" id="tab_exp">
 <div class="card">
   <div class="gt" style="margin-top:0">Texto para tu reporte</div>
-  <button class="p" id="btxt" style="margin-top:0">Generar texto del quicklog</button>
+  <button class="p" id="btxt" style="margin-top:0" type="button">Generar texto del quicklog</button>
   <textarea id="txtq" rows="8" placeholder="Aquí aparece una línea por intervalo, lista para pegar en tu reporte." style="margin-top:8px" spellcheck="false"></textarea>
-  <div class="bar" style="margin-top:8px"><button id="ctxtq">Copiar</button><button id="dtxtq">Descargar .txt</button></div>
+  <div class="bar" style="margin-top:8px"><button id="ctxtq" type="button">Copiar</button><button id="dtxtq" type="button">Descargar .txt</button></div>
 
   <div class="gt">Resumen del sondaje (borrador para que lo edites)</div>
   <div style="display:flex;gap:8px;align-items:flex-end">
     <div style="flex:1"><label>Tramo mínimo (m) para separar zonas</label><input id="tmin" inputmode="decimal"></div>
-    <button id="bres" style="flex:1">Generar resumen</button>
+    <button id="bres" type="button" style="flex:1">Generar resumen</button>
   </div>
   <textarea id="txtr" rows="9" placeholder="El resumen se arma agrupando intervalos de igual litología y alteración." style="margin-top:8px" spellcheck="false"></textarea>
-  <div class="bar" style="margin-top:8px"><button id="ctxtr">Copiar</button><button id="dtxtr">Descargar .txt</button></div>
+  <div class="bar" style="margin-top:8px"><button id="ctxtr" type="button">Copiar</button><button id="dtxtr" type="button">Descargar .txt</button></div>
 </div>
 
 <div class="card">
   <div class="gt" style="margin-top:0; color:var(--er)">⚠️ RESPALDO DE SEGURIDAD (Obligatorio)</div>
   <div class="sub">El teléfono puede borrar los datos si se queda sin memoria. Descarga el ZIP todos los días antes de apagar el equipo.</div>
-  <button class="p" id="zip" style="margin-top:10px; background:var(--er); border-color:var(--er)">Descargar Paquete ZIP (Datos + Fotos)</button>
-  <button id="xlsx" style="width:100%;margin-top:8px">Solo Excel (.xlsx)</button>
+  <button class="p" id="zip" style="margin-top:10px; background:var(--er); border-color:var(--er)" type="button">Descargar Paquete ZIP (Datos + Fotos)</button>
+  <button id="xlsx" style="width:100%;margin-top:8px" type="button">Solo Excel (.xlsx)</button>
   <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px;margin-top:10px"><input type="checkbox" id="rot" checked style="width:auto"> Rotular fotos en el ZIP</label>
   <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="merge" style="width:auto"> Unir tramos idénticos</label>
   <div id="exp"></div>
   <div class="bar" style="margin-top:10px">
-    <button id="expall">Solo CSV</button>
-    <button id="imp">Importar CSV</button>
-    <button id="qcb">Revisar</button>
-    <button id="nrm">Normalizar</button>
+    <button id="expall" type="button">Solo CSV</button>
+    <button id="imp" type="button">Importar CSV</button>
+    <button id="qcb" type="button">Revisar</button>
+    <button id="nrm" type="button">Normalizar</button>
     <input type="file" id="file" accept=".csv,text/csv" hidden>
   </div>
   <pre id="qc" style="display:none;margin-top:10px"></pre>
@@ -251,12 +251,12 @@ footer b{color:var(--tx);font-size:14px}
   <details>
     <summary>Códigos propios</summary>
     <div id="extras"></div>
-    <button id="bext" style="margin-top:8px">Guardar códigos</button>
+    <button id="bext" style="margin-top:8px" type="button">Guardar códigos</button>
   </details>
   <details>
     <summary>Códigos de óxidos</summary>
     <textarea id="ox" rows="2" style="margin-top:8px"></textarea>
-    <button id="box" style="margin-top:8px">Guardar lista</button>
+    <button id="box" style="margin-top:8px" type="button">Guardar lista</button>
   </details>
 </div>
 </div>
@@ -267,22 +267,28 @@ footer b{color:var(--tx);font-size:14px}
 
 <footer>
   <div>App configurada y optimizada por <br><b>"Geologist_in_problems"</b> (Renberth Condori)</div>
-  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 9.0 · Funciona 100% offline</div>
+  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 9.1 · Funciona 100% offline</div>
 </footer>
 
 <div id="modal"><div class="box">
   <div style="display:flex;gap:8px;align-items:center">
-    <b id="mt" style="flex:1"></b><button id="mcerrar">Cerrar</button>
+    <b id="mt" style="flex:1"></b><button id="mcerrar" type="button">Cerrar</button>
   </div>
   <div class="bar" style="margin-top:8px">
-    <button id="mcam">📷 Tomar foto</button>
-    <button id="mgal">🖼 Galería</button>
+    <button id="mcam" type="button">📷 Tomar foto</button>
+    <button id="mgal" type="button">🖼 Galería</button>
   </div>
   <div class="vg" id="vg"></div>
 </div></div>
 <div id="toast"></div>
 
 <script>
+// Capturador de errores global para debug
+window.onerror = function(msg, url, line, col, error) {
+  toast("Error en la app: " + msg, true);
+  return false;
+};
+
 const $=id=>document.getElementById(id);
 
 const ALTF=[1,2].reduce((a,n)=>a.concat(["Alter"+n,"Miner_"+n,"Style_"+n,"Inten_"+n,"Est_Alt"+n]),[]);
@@ -309,12 +315,12 @@ const MAYUS=new Set(["Lithology","Alter1","Alter2","Inten_1","Inten_2","Style_1"
 const ZONAS=[["","—"],["Ox","Ox · Óxidos"],["Mx","Mx · Mixtos"],["S","S · Sulfuros"],["RF","RF · Roca inalterada"],["COB","COB · Cobertura"]];
 
 let runs=[],collars={},filas=[],db=null,pend=[],fotoTarget=null,editId=null,visorUrls=[],adding=false,draftT=null;
-let fStrc=[], fVein=[]; // Arrays temporales para el intervalo actual
+let fStrc=[], fVein=[];
 
 const BORRADOR="__borrador__";
 const num=s=>parseFloat(String(s).trim().replace(",","."));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"e":"";e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",3000);}
+function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"e":"";e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",4000);}
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){toast("No se pudo guardar. Exporta tus datos.",true);}}
 function save(){lsSet("ql_filas",JSON.stringify(filas));}
@@ -331,7 +337,6 @@ function checkBackup(){
   }
 }
 
-/* ---------- Datalists para autocompletado ---------- */
 function llenarDatalists(){
   $("lib_strc").innerHTML = LIB.STRUCT.map(x=>`<option value="${x}">`).join("");
   $("lib_vein").innerHTML = LIB.VEIN.map(x=>`<option value="${x}">`).join("");
@@ -397,11 +402,11 @@ function masMineral(g){
   toast("Máximo 4 minerales por grupo");
 }
 
-/* ---------- Estructuras (dentro del form) ---------- */
+/* ---------- Estructuras ---------- */
 function renderListaStrc(){
   const c=$("sLista");
   if(!fStrc.length){c.innerHTML="";return;}
-  c.innerHTML = fStrc.map((s,i)=>`<div><span>${s.Metraje}m: ${s.Strc} (Alfa ${s.Alpha}, Az ${s.Azimuth})</span><button onclick="delStrc(${i})">✕</button></div>`).join("");
+  c.innerHTML = fStrc.map((s,i)=>`<div><span>${s.Metraje}m: ${s.Strc} (Alfa ${s.Alpha}, Az ${s.Azimuth})</span><button type="button" onclick="delStrc(${i})">✕</button></div>`).join("");
 }
 window.delStrc = (i) => { fStrc.splice(i,1); renderListaStrc(); };
 $("sadd").onclick = () => {
@@ -409,24 +414,18 @@ $("sadd").onclick = () => {
   const strc = $("s_Strc").value.trim();
   if(!strc) { toast("Escribe el tipo de estructura", true); return; }
   fStrc.push({
-    Metraje: met,
-    Strc: strc,
-    Alpha: $("s_Alpha").value.trim(),
-    Azimuth: $("s_Azimuth").value.trim(),
-    Cx: $("s_Cx").value.trim(),
-    Rake: $("s_Rake").value.trim(),
-    Comments: $("s_Comments").value.trim()
+    Metraje: met, Strc: strc, Alpha: $("s_Alpha").value.trim(), Azimuth: $("s_Azimuth").value.trim(), Cx: $("s_Cx").value.trim(), Rake: $("s_Rake").value.trim(), Comments: $("s_Comments").value.trim()
   });
   ["s_Metraje","s_Strc","s_Alpha","s_Azimuth","s_Cx","s_Rake","s_Comments"].forEach(id=>$(id).value="");
   $("s_Metraje").focus();
   renderListaStrc();
 };
 
-/* ---------- Vetillas (dentro del form) ---------- */
+/* ---------- Vetillas ---------- */
 function renderListaVein(){
   const c=$("vLista");
   if(!fVein.length){c.innerHTML="";return;}
-  c.innerHTML = fVein.map((v,i)=>`<div><span>${v.Metraje}m: ${v.Type} (Alfa ${v.Alpha})</span><button onclick="delVein(${i})">✕</button></div>`).join("");
+  c.innerHTML = fVein.map((v,i)=>`<div><span>${v.Metraje}m: ${v.Type} (Alfa ${v.Alpha})</span><button type="button" onclick="delVein(${i})">✕</button></div>`).join("");
 }
 window.delVein = (i) => { fVein.splice(i,1); renderListaVein(); };
 $("vadd").onclick = () => {
@@ -434,13 +433,7 @@ $("vadd").onclick = () => {
   const tipo = $("v_Type").value.trim();
   if(!tipo) { toast("Escribe el tipo de vetilla", true); return; }
   fVein.push({
-    Metraje: met,
-    Type: tipo,
-    Halo: $("v_Halo").value.trim(),
-    Thickness: $("v_Thickness").value.trim(),
-    Quantity: $("v_Quantity").value.trim(),
-    Alpha: $("v_Alpha").value.trim(),
-    Comments: $("v_Comments").value.trim()
+    Metraje: met, Type: tipo, Halo: $("v_Halo").value.trim(), Thickness: $("v_Thickness").value.trim(), Quantity: $("v_Quantity").value.trim(), Alpha: $("v_Alpha").value.trim(), Comments: $("v_Comments").value.trim()
   });
   ["v_Metraje","v_Type","v_Halo","v_Thickness","v_Quantity","v_Alpha","v_Comments"].forEach(id=>$(id).value="");
   $("v_Metraje").focus();
@@ -523,6 +516,21 @@ function normalizarVals(v){
   });
   return{vals,avisos,nunk};
 }
+function limpiarAvisos(){$("avisos").textContent="";}
+function revisarForm(){
+  const v=leer(),r=normalizarVals(v),av=r.avisos.slice();
+  [1,2,3,4].forEach(i=>{
+    const p=v["P_Min"+i],q2=v["S_Min"+i];
+    if(p&&tipo(p)==="S")av.push('Prim. Min'+i+' "'+p+'" es sulfuro: ¿va en secundaria?');
+    if(q2&&tipo(q2)==="P")av.push('Sec. Min'+i+' "'+q2+'" es óxido: ¿va en primaria?');
+  });
+  $("avisos").textContent=av.join(" · ");
+  vistaPrevia();
+}
+function vistaPrevia(){
+  const v=normalizarVals(leer()).vals,d=num(v.From),h=num(v.To);
+  $("vprev").textContent=(!isNaN(d)&&!isNaN(h)&&h>d)?lineaQuicklog(v):"";
+}
 
 /* ---------- formulario: leer / borrador ---------- */
 function leer(){const o={};FIELDS.forEach(k=>o[k]=$("f_"+k).value.trim());return o;}
@@ -566,7 +574,7 @@ function limpiar(){
   revelarMinerales(true);vistaPrevia();
 }
 function setEdit(on){
-  $("add").textContent=on?"Guardar cambios":"Agregar intervalo";
+  $("add").textContent=on?"Guardar cambios":"Agregar intervalo completo";
   $("canc").style.display=on?"block":"none";
   const r=on?filas.find(f=>f.id===editId):null;
   $("nfn").textContent=r&&r.nf?"(ya tiene "+r.nf+" guardadas; las nuevas se suman)":"";
@@ -586,7 +594,11 @@ function addRec(v,interactive,eid){
     if(pt!==null&&Math.abs(pt-d)>1e-6)warn="From "+d.toFixed(2)+" ≠ To anterior "+pt.toFixed(2);
     if(warn&&interactive&&!confirm(warn+". ¿Agregar igual?"))return{ok:false,msg:"Cancelado"};
   }
-  const rec={id:old?old.id:uid(),nf:old?(old.nf||0):0,Hole_Id:hole,Geologo:$("geo").value.trim(),Fecha:$("fecha").value.trim(),structures:fStrc,veinlets:fVein};
+  // Clonamos los arrays para evitar mutaciones
+  const rec={
+    id:old?old.id:uid(), nf:old?(old.nf||0):0, Hole_Id:hole, Geologo:$("geo").value.trim(), Fecha:$("fecha").value.trim(),
+    structures: fStrc.map(s=>({...s})), veinlets: fVein.map(v=>({...v}))
+  };
   FIELDS.forEach(k=>rec[k]=v[k]||"");
   rec.From=d.toFixed(2);rec.To=h.toFixed(2);
   if(old)filas.splice(filas.indexOf(old),1,rec);else filas.push(rec);
@@ -658,8 +670,9 @@ function editar(id){
   editId=id;
   FIELDS.forEach(k=>$("f_"+k).value=f[k]||"");
   $("hole").value=f.Hole_Id;
-  fStrc = f.structures || [];
-  fVein = f.veinlets || [];
+  // Clonar para no modificar el original si se cancela
+  fStrc = (f.structures || []).map(s=>({...s}));
+  fVein = (f.veinlets || []).map(v=>({...v}));
   renderListaStrc(); renderListaVein();
   limpiarAvisos();revelarMinerales(true);vistaPrevia();
   setEdit(true);
@@ -744,7 +757,7 @@ function renderThumbs(){
   pend.forEach((p,i)=>{
     const d=document.createElement("div");
     const im=document.createElement("img");im.src=p.url;
-    const b=document.createElement("button");b.textContent="✕";
+    const b=document.createElement("button");b.textContent="✕";b.type="button";
     b.onclick=async()=>{clearTimeout(p.tm);URL.revokeObjectURL(p.url);pend.splice(i,1);renderThumbs();try{await delFoto(p.id);}catch(e){}guardarBorrador();};
     d.appendChild(im);d.appendChild(b);
     campoMeta(d,p,o=>putFoto({id:o.id,rid:BORRADOR,blob:o.blob,t:o.t,m:o.m,c:o.c}).catch(()=>{}));
@@ -766,7 +779,7 @@ async function abrirVisor(rid){
     const d=document.createElement("div");
     const im=document.createElement("img");const u=URL.createObjectURL(f.blob);visorUrls.push(u);im.src=u;
     im.onclick=()=>d.classList.toggle("big");
-    const b=document.createElement("button");b.textContent="Borrar";
+    const b=document.createElement("button");b.textContent="Borrar";b.type="button";
     b.onclick=async()=>{if(!confirm("¿Borrar esta foto?"))return;clearTimeout(f.tm);await delFoto(f.id);r.nf=Math.max(0,(r.nf||1)-1);save();render();abrirVisor(rid);};
     d.appendChild(im);d.appendChild(b);
     campoMeta(d,f,o=>putFoto({id:o.id,rid:o.rid,blob:o.blob,t:o.t,m:o.m,c:o.c}).catch(()=>{}));
@@ -865,8 +878,8 @@ function copiar(t){
   TABLAS.forEach(t=>{
     const d=document.createElement("div");d.className="ex";
     const s=document.createElement("span");s.textContent=t.nom;
-    const b1=document.createElement("button");b1.textContent="CSV";b1.onclick=()=>bajar(t);
-    const b2=document.createElement("button");b2.textContent="Copiar";b2.onclick=()=>copiar(t);
+    const b1=document.createElement("button");b1.textContent="CSV";b1.type="button";b1.onclick=()=>bajar(t);
+    const b2=document.createElement("button");b2.textContent="Copiar";b2.type="button";b2.onclick=()=>copiar(t);
     d.appendChild(s);d.appendChild(b1);d.appendChild(b2);c.appendChild(d);
   });
 })();
@@ -1402,7 +1415,7 @@ async function usoApp(){
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();uso=" · Usado: "+((e.usage||0)/1048576).toFixed(1)+" MB";}}catch(e){}
   $("estado").textContent=(estBase+uso).replace(/^ · /,"");
 }
-const VERSION="v9.0 · Geologist_in_problems";
+const VERSION="v9.1 · Geologist_in_problems";
 async function estadoApp(){
   const partes=["Versión "+VERSION];
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
