@@ -105,10 +105,9 @@ footer b{color:var(--tx);font-size:14px}
   <div class="card">
     <div id="grupos"></div>
 
-    <!-- SECCIÓN ESTRUCTURAS (Dentro del intervalo) -->
-    <details class="sec-box">
-      <summary>Registro de Estructuras (opcional)</summary>
-      <div class="sub" style="margin-top:6px">Añade estructuras geológicas presentes en este intervalo.</div>
+    <!-- SECCIÓN ESTRUCTURAS (Abierta por defecto) -->
+    <details class="sec-box" open>
+      <summary>Registro de Estructuras (Llenar si aplica)</summary>
       <div class="g2" style="margin-top:8px">
         <div><label>Metraje (m)</label><input id="s_Metraje" inputmode="decimal"></div>
         <div><label>Type of Structure</label><input id="s_Strc" autocapitalize="characters" list="lib_strc"></div>
@@ -123,10 +122,9 @@ footer b{color:var(--tx);font-size:14px}
       <div id="sLista" class="mini-list"></div>
     </details>
 
-    <!-- SECCIÓN VETILLAS (Dentro del intervalo) -->
-    <details class="sec-box">
-      <summary>Conteo de Vetillas (opcional)</summary>
-      <div class="sub" style="margin-top:6px">Añade las vetillas presentes en este intervalo.</div>
+    <!-- SECCIÓN VETILLAS (Abierta por defecto) -->
+    <details class="sec-box" open>
+      <summary>Conteo de Vetillas (Llenar si aplica)</summary>
       <div class="g3" style="margin-top:8px">
         <div><label>Metraje (m)</label><input id="v_Metraje" inputmode="decimal"></div>
         <div><label>Type</label><input id="v_Type" autocapitalize="characters" list="lib_vein"></div>
@@ -150,7 +148,8 @@ footer b{color:var(--tx);font-size:14px}
       <button id="bgal" type="button">🖼 Galería (varias)</button>
     </div>
     <div class="th" id="thumbs"></div>
-    <input type="file" id="cam" accept="image/*" hidden>
+    <!-- ATRIBUTO CAPTURE RESTAURADO PARA ANDROID -->
+    <input type="file" id="cam" accept="image/*" capture="environment" hidden>
     <input type="file" id="gal" accept="image/*" multiple hidden>
 
     <div id="avisos"></div>
@@ -246,7 +245,7 @@ footer b{color:var(--tx);font-size:14px}
   <div class="gt" style="margin-top:0">Ajustes</div>
   <details>
     <summary>Calidad de fotos</summary>
-    <select id="calf" style="margin-top:8px"><option value="n">Normal</option><option value="a">Alta</option></select>
+    <select id="calf" style="margin-top:8px"><option value="n">Normal (rápida)</option><option value="a">Alta (más pesada, tarda un poco más)</option></select>
   </details>
   <details>
     <summary>Códigos propios</summary>
@@ -267,7 +266,7 @@ footer b{color:var(--tx);font-size:14px}
 
 <footer>
   <div>App configurada y optimizada por <br><b>"Geologist_in_problems"</b> (Renberth Condori)</div>
-  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 9.1 · Funciona 100% offline</div>
+  <div style="margin-top:6px;font-size:11px;opacity:0.7">Versión 10.0 · Funciona 100% offline</div>
 </footer>
 
 <div id="modal"><div class="box">
@@ -283,7 +282,6 @@ footer b{color:var(--tx);font-size:14px}
 <div id="toast"></div>
 
 <script>
-// Capturador de errores global para debug
 window.onerror = function(msg, url, line, col, error) {
   toast("Error en la app: " + msg, true);
   return false;
@@ -291,11 +289,12 @@ window.onerror = function(msg, url, line, col, error) {
 
 const $=id=>document.getElementById(id);
 
-const ALTF=[1,2].reduce((a,n)=>a.concat(["Alter"+n,"Miner_"+n,"Style_"+n,"Inten_"+n,"Est_Alt"+n]),[]);
+// Se eliminó Est_Alt1 y Est_Alt2 de los campos
+const ALTF=[1,2].reduce((a,n)=>a.concat(["Alter"+n,"Miner_"+n,"Style_"+n,"Inten_"+n]),[]);
 const MINF=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].reduce((b,i)=>b.concat([g+"_Min"+i,g+"_Style"+i,g+"_Est"+i]),[])),[]);
 const FIELDS=["From","To","Lithology","Texture","Color","Zona"].concat(ALTF,MINF,["Au_gt","Ag_ozt","S_pct","Observations"]);
 const minCampos=g=>[1,2,3,4].reduce((a,i)=>a.concat([[g+"_Min"+i,"Min"+i],[g+"_Style"+i,"Style"+i],[g+"_Est"+i,"Estimat_"+i]]),[]);
-const altCampos=n=>[["Alter"+n,"Alter"+n],["Miner_"+n,"Miner"+n],["Style_"+n,"Style"+n],["Inten_"+n,"Inten"+n],["Est_Alt"+n,"Est%"]];
+const altCampos=n=>[["Alter"+n,"Alter"+n],["Miner_"+n,"Miner"+n],["Style_"+n,"Style"+n],["Inten_"+n,"Inten"+n]]; // Sin estimación
 const COLLAR_F=[["UTM_E","UTM E"],["UTM_N","UTM N"],["Elevation","Elevation"],["TD","TD"],["Azimuth","Azimut"],["Dip","Dip"],["PQ_m","PQ m"],["HQ_m","HQ m"],["NQ_m","NQ m"],["Logged_by","Logged by"],["Date_start","Date start"],["Date_end","Date end"],["Check_by","Check by / date"]];
 
 const GRUPOS=[
@@ -365,7 +364,7 @@ llenarDatalists();
         ZONAS.forEach(([v,tx])=>{const op=document.createElement("option");op.value=v;op.textContent=tx;i.appendChild(op);});
       }else{
         i=document.createElement("input");
-        if(k==="From"||k==="To"||/_Est\d$|^Est_Alt\d$|^(Au_gt|Ag_ozt|S_pct)$/.test(k))i.setAttribute("inputmode","decimal");
+        if(k==="From"||k==="To"||/_Est\d$|^(Au_gt|Ag_ozt|S_pct)$/.test(k))i.setAttribute("inputmode","decimal");
         i.setAttribute("autocapitalize",MAYUS.has(k)?"characters":"none");
         i.setAttribute("autocomplete","off");i.setAttribute("autocorrect","off");i.setAttribute("spellcheck","false");
         i.setAttribute("enterkeyhint","next");
@@ -454,7 +453,7 @@ const CAMPOS_LIB=[["Lithology","LITH","U"],["Texture","TEXT","L"],["Zona","ZONE"
  ["Alter1","ALT","U"],["Miner_1","AMIN","L"],["Style_1","ASTYLE","U"],["Inten_1","INT","U"],
  ["Alter2","ALT","U"],["Miner_2","AMIN","L"],["Style_2","ASTYLE","U"],["Inten_2","INT","U"]];
 ["P","S"].forEach(g=>[1,2,3,4].forEach(i=>{CAMPOS_LIB.push([g+"_Min"+i,"MIN","L"],[g+"_Style"+i,"MSTYLE","L"]);}));
-const EST=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].map(i=>g+"_Est"+i)),[]).concat(["Est_Alt1","Est_Alt2"]);
+const EST=["P","S"].reduce((a,g)=>a.concat([1,2,3,4].map(i=>g+"_Est"+i)),[]); // Solo min, no alteración
 let extra={},IDX={};
 try{extra=JSON.parse(lsGet("ql_extra","{}"));}catch(e){extra={};}
 function idx(g){
@@ -594,7 +593,6 @@ function addRec(v,interactive,eid){
     if(pt!==null&&Math.abs(pt-d)>1e-6)warn="From "+d.toFixed(2)+" ≠ To anterior "+pt.toFixed(2);
     if(warn&&interactive&&!confirm(warn+". ¿Agregar igual?"))return{ok:false,msg:"Cancelado"};
   }
-  // Clonamos los arrays para evitar mutaciones
   const rec={
     id:old?old.id:uid(), nf:old?(old.nf||0):0, Hole_Id:hole, Geologo:$("geo").value.trim(), Fecha:$("fecha").value.trim(),
     structures: fStrc.map(s=>({...s})), veinlets: fVein.map(v=>({...v}))
@@ -670,7 +668,6 @@ function editar(id){
   editId=id;
   FIELDS.forEach(k=>$("f_"+k).value=f[k]||"");
   $("hole").value=f.Hole_Id;
-  // Clonar para no modificar el original si se cancela
   fStrc = (f.structures || []).map(s=>({...s}));
   fVein = (f.veinlets || []).map(v=>({...v}));
   renderListaStrc(); renderListaVein();
@@ -805,8 +802,8 @@ const TABLAS=[
   f:()=>true,row:r=>[r.Hole_Id,r.From,r.To,r.Lithology,r.Texture,r.Color]},
  {id:"Texture",nom:"Texture",cols:["Hole_Id","From","To","Texture"],
   f:r=>r.Texture,row:r=>[r.Hole_Id,r.From,r.To,r.Texture]},
- {id:"Alteration",nom:"Alteration",cols:["Hole_Id","From","To","Alter1","Miner_1","Style_1","Inten_1","Estimat_Alt_1","Alter2","Miner_2","Style_2","Inten_2","Estimat_Alt_2"],
-  f:hasA,row:r=>[r.Hole_Id,r.From,r.To,r.Alter1,r.Miner_1,r.Style_1,r.Inten_1,r.Est_Alt1,r.Alter2,r.Miner_2,r.Style_2,r.Inten_2,r.Est_Alt2]},
+ {id:"Alteration",nom:"Alteration",cols:["Hole_Id","From","To","Alter1","Miner_1","Style_1","Inten_1","Alter2","Miner_2","Style_2","Inten_2"],
+  f:hasA,row:r=>[r.Hole_Id,r.From,r.To,r.Alter1,r.Miner_1,r.Style_1,r.Inten_1,r.Alter2,r.Miner_2,r.Style_2,r.Inten_2]},
  {id:"Main_Economic_Min",nom:"Main economic mineralization",cols:["Hole_Id","From","To"].concat(MC),
   f:hasP,row:r=>[r.Hole_Id,r.From,r.To].concat(minRow(r,"P"))},
  {id:"Sec_Economic_Min",nom:"Sec economic mineralization",cols:["Hole_Id","From","To"].concat(MC),
@@ -899,10 +896,19 @@ function minItems(r){
 }
 function lineaQuicklog(r){
   const cab=[r.Lithology,r.Texture,r.Color].filter(Boolean).join(", ");
-  const alts=[1,2].map(n=>{const a=r["Alter"+n];if(!a)return "";return "alt"+n+" "+a+(r["Miner_"+n]?"("+r["Miner_"+n]+")":"")+(r["Style_"+n]?" "+r["Style_"+n]:"")+(r["Est_Alt"+n]!==""&&r["Est_Alt"+n]!=null?(+r["Est_Alt"+n]===0?" tr":" "+r["Est_Alt"+n]+"%"):"")+(r["Inten_"+n]?", int "+r["Inten_"+n]:"");}).filter(Boolean);
+  const alts=[1,2].map(n=>{const a=r["Alter"+n];if(!a)return "";return "alt"+n+" "+a+(r["Miner_"+n]?"("+r["Miner_"+n]+")":"")+(r["Style_"+n]?" "+r["Style_"+n]:"")+(r["Inten_"+n]?", int "+r["Inten_"+n]:"");}).filter(Boolean);
   const mins=minItems(r);
   const obs=String(r.Observations||"").replace(/\s*\n+\s*/g," ").trim().replace(/[;.\s]+$/,"");
-  const cola=[obs,r.Zona?"zona: "+r.Zona:""].filter(Boolean).join("; ");
+  
+  let extras=[];
+  if(r.structures && r.structures.length){
+    extras.push("Estr: "+r.structures.map(s=>`${s.Metraje?s.Metraje+'m ':'/'}${s.Strc}(${s.Alpha}/${s.Azimuth})`).join(", "));
+  }
+  if(r.veinlets && r.veinlets.length){
+    extras.push("Vet: "+r.veinlets.map(v=>`${v.Metraje?v.Metraje+'m ':'/'}${v.Type}${v.Thickness?' '+v.Thickness+'mm':''}(${v.Alpha})`).join(", "));
+  }
+
+  const cola=[obs, extras.join("; "), r.Zona?"zona: "+r.Zona:""].filter(Boolean).join("; ");
   let s=[fnum(r.From)+"-"+fnum(r.To)+"m:"+(cab?" "+cab:"")].concat(alts).join("; ");
   if(mins.length)s+="; min de "+mins.join(", ")+".";
   if(cola)s+=(mins.length?" ":"; ")+cola+";";
@@ -1415,7 +1421,7 @@ async function usoApp(){
   try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();uso=" · Usado: "+((e.usage||0)/1048576).toFixed(1)+" MB";}}catch(e){}
   $("estado").textContent=(estBase+uso).replace(/^ · /,"");
 }
-const VERSION="v9.1 · Geologist_in_problems";
+const VERSION="v10.0 · Geologist_in_problems";
 async function estadoApp(){
   const partes=["Versión "+VERSION];
   if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
